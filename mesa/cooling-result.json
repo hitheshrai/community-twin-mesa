@@ -1,0 +1,2773 @@
+{
+  "schema_version": "mesa-cooling-result/1.0",
+  "scope": "cooling_and_water_screening",
+  "adapter": {
+    "version": "mesa-cooling-adapter/1.0",
+    "source_files_sha256": {
+      "export_cooling.py": "a48719f5d47324f0ecdb82e7ade87135f3bed363cb3de7659f6ea3d8e3f63813"
+    }
+  },
+  "status": "completed",
+  "message": "Cooling and water screening completed for two architectures at two capacities. Screening grade; not a feasibility, permitting or utility result.",
+  "engine": {
+    "name": "engineering-pareto",
+    "revision": "b82e2a739a27f50270a85ae49d91727db0c1ceef",
+    "branch": "cooling-m2-screening",
+    "dirty": false,
+    "entrypoint": "engineering_pareto.cooling.simulate_cooling",
+    "source_sha256": "ac2884174bfd3aa6dbb7654d3553ab95112f5438c97840e257fe4a33513b597d",
+    "source_files_sha256": {
+      "src/engineering_pareto/__init__.py": "b172e1ee0dca0b84021717191814e91b6b1c47b866981b0c8eae8ba91a6d9118",
+      "src/engineering_pareto/cli.py": "a72c463d67751e3b39c8af3758d05fbeeb9f28598ed66ca5eb7d86d3a8360004",
+      "src/engineering_pareto/cooling/__init__.py": "0957187c9b094b7854851e40d5c7b7aae87a0dccc4dba18debee7dc164a6780f",
+      "src/engineering_pareto/cooling/air_evaporative.py": "b127f45bce677b9f80956ded4499686c8f00d1ba5dccd26f21ea1148d7832428",
+      "src/engineering_pareto/cooling/base.py": "b8a2be5d6a83ec5abc66f18e5c3f7bc94a084068bd555b9ab4e520112a57f65d",
+      "src/engineering_pareto/cooling/chilled_water_air_cooled.py": "81f13a97fcf50e6bc2a387d45c805841c2c3fe20a6a0806c91c136e7e3f7a870",
+      "src/engineering_pareto/cooling/curves.py": "3c5cb4852a86410256e74ff3ea7008759e8b68f68b2e6c5768e39583a8c6c15f",
+      "src/engineering_pareto/cooling/sensitivity.py": "af23714be4313fd610a1de5e91d0c903aae0417b410d78fb1c94d80740c3a229",
+      "src/engineering_pareto/data/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/engineering_pareto/data/psychro.py": "7cf16d2f706d9fb1896687a76999dd6a0a7c67bd99415db8609a9bf4e24d7aed",
+      "src/engineering_pareto/data/weather.py": "208a83e7d28a5ac0209b78517023a6d8725ea36ebe431a04d2fbd1a6acc3bdbb",
+      "src/engineering_pareto/energy/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/engineering_pareto/energy/grid.py": "2425262ed00966a3b15d55884f9e9004403434cc4c93520bc05d58eb15158194",
+      "src/engineering_pareto/energy/load.py": "ced927e71701f904725cf0dac17d97a7c2c5b4723b0c3602622db033630c8860",
+      "src/engineering_pareto/energy/solar.py": "4c776b192d2d4e70b6a7868be2b8d65cdab43caa3966937476d0c0cb7c7ab8f1",
+      "src/engineering_pareto/energy/storage.py": "afc601bc2fcd6004eaff2117db77381a905b15dd47cf9bf05d018ba313609101",
+      "src/engineering_pareto/models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/engineering_pareto/models/design.py": "55c419b992fb018d13e07554ed75480589e8487942c766738c7e360f154adc72",
+      "src/engineering_pareto/models/feasibility.py": "3ad65fa9dd7fc715b2503f1c68150435a275a89601f85c805357cc0db28b7bd3",
+      "src/engineering_pareto/models/site.py": "215ddeb2d3dc399a11f67f1a31f9057756d213fc39c73e7aaaf6f656da5f6f5a",
+      "src/engineering_pareto/provenance/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "src/engineering_pareto/provenance/registry.py": "2d46ec0998147528c8de15962787fec44799ed6c130eadd929c414f38be06e2b",
+      "src/engineering_pareto/provenance/schema.py": "a2464bd2a214e06127568d2a16b182af512890574cf7f6fc295a28d84428594a"
+    },
+    "python": "3.12.13",
+    "packages": {
+      "numpy": "2.5.2",
+      "pandas": "3.0.5",
+      "pydantic": "2.13.4",
+      "PyYAML": "6.0.3"
+    }
+  },
+  "parameter_set_hash": "3548dc516f3d55af",
+  "parameter_files_sha256": {
+    "cooling.yaml": "203d5989e89e6c6edff62c5c8be857edc1a2ed23e62991de7fba7495518244df",
+    "finance.yaml": "cda9ff94e9e46e7150fbd37d43da8f20f86e6dab6fa150a11bf53d2ad6a17b61",
+    "grid.yaml": "a89f00ada8bddcde411788d80aef49bc13151e2949eb754917d936608e76632a",
+    "reliability.yaml": "e9a976ead1f54dd3963b1882b5cd55b506da11d4aa90242b2dd7b9ab28c4b02e",
+    "site_phoenix.yaml": "1c111d63cbe35ec0a3dd0faf95d5f47eba25627c0b4f40daaa6bd2213d1133e5",
+    "solar.yaml": "185842d170a1959604db87bf3634eb3837bc781e5fa5709a5fdfc46d721ecfde",
+    "storage.yaml": "ce3eaf315ffc54fc99237cd42990fed2ee1f69ea95f54822acd22534443be051",
+    "water.yaml": "13eed66e1c195d2fb8c7599e6b3a2325ccba02c0255b03ae8cbfee6fad0ee387"
+  },
+  "weather": {
+    "role": "Phoenix proxy for Mesa",
+    "source": "NLR NSRDB",
+    "dataset": "PSM v4 TMY",
+    "latitude": 33.4484,
+    "longitude": -112.074,
+    "url": "https://developer.nlr.gov/api/nsrdb/v2/solar/",
+    "content_hash": "eb6284b717795fd9",
+    "dry_bulb_max_c": 46.2,
+    "dry_bulb_min_c": 0.1,
+    "wet_bulb_max_c": 25.856383816154448
+  },
+  "parameter_dependencies": [
+    {
+      "id": "ai_server_idle_power_fraction",
+      "parameter": "AI server idle power draw as a fraction of rated power",
+      "value": 0.2,
+      "unit": "fraction",
+      "status": "retrieved",
+      "type": "sourced",
+      "location": "United States",
+      "year": 2024,
+      "source": {
+        "citation": "Shehabi, A., Newkirk, A., Smith, S.J., et al. (2024). 2024 United States Data Center Energy Usage Report. Lawrence Berkeley National Laboratory. DOI 10.71468/P1WC7Q",
+        "url": "https://escholarship.org/content/qt32d6m0d1/qt32d6m0d1.pdf",
+        "accessed": "2026-08-26T00:00:00",
+        "locator": "Section 3, Server Idle Power, p. 25: \"we assume idle power equal to 20% of the server's rated power over the entire study period, based on measurement data provided by Brookhaven National Laboratory (Latif et al. 2024) of an 8-GPU NVIDIA H100 node, which showed an idle power draw of approximately 18% of the manufacturer-rated maximum\"",
+        "tier": 1
+      },
+      "uncertainty": {
+        "distribution": "triangular",
+        "low": 0.2,
+        "high": 0.5,
+        "basis": "Low = the measured BNL value LBNL adopts. High = the 50% that industry experts told LBNL is plausible in commercial AI operations where power management is relaxed to cut latency (2025 Update, Section 3.4.2); LBNL tests 30% in its High Inference Energy scenario. The range is one-sided upward because the only evidence pushing it is anecdotal and points up."
+      },
+      "confidence": "medium",
+      "sensitivity": "moderate",
+      "notes": "Underpinned by measurement on a single 8-GPU H100 node, so the evidence base is thin for a fleet-wide parameter. Matters most at low utilization; for a near-flat training load its leverage is small. Retrieved 2026-08-26.",
+      "supersedes": null,
+      "derived_from": []
+    },
+    {
+      "id": "ai_server_operational_power_fraction",
+      "parameter": "AI server power draw during a training run, as a fraction of rated power",
+      "value": 0.7,
+      "unit": "fraction",
+      "status": "retrieved",
+      "type": "sourced",
+      "location": "United States",
+      "year": 2024,
+      "source": {
+        "citation": "Shehabi, A., Newkirk, A., Smith, S.J., et al. (2024). 2024 United States Data Center Energy Usage Report. Lawrence Berkeley National Laboratory. DOI 10.71468/P1WC7Q",
+        "url": "https://escholarship.org/content/qt32d6m0d1/qt32d6m0d1.pdf",
+        "accessed": "2026-08-26T00:00:00",
+        "locator": "Section 3, Server Operational Wattage / AI Servers, p. 21: \"we elected a value of 70%. Operational power in the years 2024 to 2028 is varied between 60% and 80% of the rated power\"",
+        "tier": 1
+      },
+      "uncertainty": {
+        "distribution": "uniform",
+        "low": 0.6,
+        "high": 0.8,
+        "basis": "The range LBNL itself varies this over in its 2024-2028 scenarios."
+      },
+      "confidence": "medium",
+      "sensitivity": "driving",
+      "notes": "An AI server does not draw its summed component TDP even at full computational load. This is the parameter that makes nameplate capacity and operating draw different numbers, and it is why it_utilization cannot be read straight off a utilization percentage. Retrieved 2026-08-26.",
+      "supersedes": null,
+      "derived_from": []
+    },
+    {
+      "id": "ai_training_operational_time",
+      "parameter": "Fraction of the year AI training servers are actively running training",
+      "value": 0.8,
+      "unit": "fraction",
+      "status": "verified",
+      "type": "sourced",
+      "location": "United States",
+      "year": 2026,
+      "source": {
+        "citation": "Smith, S., Hubbard, A., Newkirk, A., et al. (2026). United States Data Center Energy Usage Report: 2025 Update. Lawrence Berkeley National Laboratory. DOI 10.71468/P1RP4F",
+        "url": "https://escholarship.org/uc/item/33m6w3x0",
+        "accessed": "2026-08-26T00:00:00",
+        "locator": "Section 3.4.3 Server Utilization, p. 21: \"AI training server utilization is assumed to be 80% in the Reference Case and all sensitivity scenarios. We vary this assumption in the Compounded Uncertainty range ... using a low value of 75% and a high value of 85%.\"",
+        "tier": 1
+      },
+      "uncertainty": {
+        "distribution": "triangular",
+        "low": 0.75,
+        "high": 0.85,
+        "basis": "The Compounded Uncertainty range LBNL states for this parameter."
+      },
+      "confidence": "medium",
+      "sensitivity": "driving",
+      "notes": "Status is verified: the same 80% appears in the 2024 Report (there called \"operational time\", p. 26) and is carried forward unchanged in the 2025 Update, so two independent report editions were opened. LBNL is explicit that it rests on expert conversation rather than measurement -- \"there was little-to-no measured data available to verify them\" -- so confidence is medium despite tier 1. This is a TIME fraction (share of the year running training), NOT a power fraction; converting it to one requires ai_server_operational_power_fraction and ai_server_idle_power_fraction. Retrieved 2026-08-26.",
+      "supersedes": null,
+      "derived_from": []
+    },
+    {
+      "id": "h_liquid_water_30c",
+      "parameter": "Specific enthalpy of saturated liquid water at 30 C",
+      "value": 0.12573,
+      "unit": "MJ/kg",
+      "status": "verified",
+      "type": "sourced",
+      "location": null,
+      "year": 2026,
+      "source": {
+        "citation": "NIST Chemistry WebBook, Thermophysical Properties of Fluid Systems: water, saturation properties (SatP), National Institute of Standards and Technology",
+        "url": "https://webbook.nist.gov/cgi/fluid.cgi?ID=C7732185&Type=SatP",
+        "accessed": "2026-12-03T00:00:00",
+        "locator": "Saturation table, enthalpy of water at 30 C = 125.73 kJ/kg",
+        "tier": 1
+      },
+      "uncertainty": {
+        "distribution": null,
+        "low": null,
+        "high": null,
+        "basis": "Tabulated property."
+      },
+      "confidence": "high",
+      "sensitivity": "negligible",
+      "notes": "Verified against CoolProp H(T=303.15 K, Q=0). Enthalpy reference states differ between tables; only the DIFFERENCE h_vapor - h_liquid is meaningful, so both are recorded together and must come from the same table.",
+      "supersedes": null,
+      "derived_from": []
+    },
+    {
+      "id": "h_vapor_water_30c",
+      "parameter": "Specific enthalpy of saturated water vapor at 30 C",
+      "value": 2.5555,
+      "unit": "MJ/kg",
+      "status": "verified",
+      "type": "sourced",
+      "location": null,
+      "year": 2026,
+      "source": {
+        "citation": "NIST Chemistry WebBook, Thermophysical Properties of Fluid Systems: water, saturation properties (SatP), National Institute of Standards and Technology",
+        "url": "https://webbook.nist.gov/cgi/fluid.cgi?ID=C7732185&Type=SatP",
+        "accessed": "2026-12-03T00:00:00",
+        "locator": "Saturation table, enthalpy of vapor at 30 C = 2555.5 kJ/kg",
+        "tier": 1
+      },
+      "uncertainty": {
+        "distribution": null,
+        "low": null,
+        "high": null,
+        "basis": "Tabulated property."
+      },
+      "confidence": "high",
+      "sensitivity": "negligible",
+      "notes": "Verified against CoolProp H(T=303.15 K, Q=1). Enthalpy reference states differ between tables; only the DIFFERENCE h_vapor - h_liquid is meaningful, so both are recorded together and must come from the same table.",
+      "supersedes": null,
+      "derived_from": []
+    }
+  ],
+  "runs": [
+    {
+      "architecture": "chilled_water_air_cooled",
+      "inputs": {
+        "site_id": "mesa-apn-13505001",
+        "apn": "13505001",
+        "geometry_sha256": "324d5005d90b1149c5312f8618c16a6673eb8a965c78bcdc7f9510c56bb3e1aa",
+        "screening_sha256": "9b4ed13c986225bb1fb6e93943bd71c67086f917fd13853a9ad1e79078a2d034",
+        "it_capacity_mw": 100,
+        "rack_density_kw": 100,
+        "cooling_architecture": "chilled_water_air_cooled"
+      },
+      "input_sha256": "86bdf8c332bd9b1a778c61116d5981bb65040be97a3c4ad746c8a73e795611f9",
+      "design_hash": "0665f7e86f464a26",
+      "stress": {
+        "hot_window": {
+          "start_hour_of_year": 4567,
+          "hours": 120,
+          "mean_dry_bulb_c": 37.89666666666667,
+          "max_dry_bulb_c": 46.2,
+          "pue": 1.6372102174710546,
+          "peak_facility_mw": 146.89087796468772,
+          "mean_facility_mw": 140.30891563726942,
+          "site_water_consumption_m3_per_day": 0
+        },
+        "warm_shift": {
+          "delta_k": 4,
+          "pue_annual": 1.5643041445743526,
+          "peak_facility_mw": 150.919331839256,
+          "facility_energy_mwh": 1174373.179064593,
+          "site_water_consumption_l_per_kwh_it": 0
+        }
+      },
+      "metrics": {
+        "pue_annual": 1.5330216842725484,
+        "site_water_consumption_l_per_kwh_it": 0,
+        "site_water_withdrawal_l_per_kwh_it": 0,
+        "indirect_water_l_per_kwh_it": 1.1896248269954974,
+        "total_water_consumption_l_per_kwh_it": 1.1896248269954974,
+        "it_energy_mwh": 750732.0000000001,
+        "cooling_energy_mwh": 315807.03209685686,
+        "facility_energy_mwh": 1150888.435077299,
+        "peak_facility_mw": 146.89087796468772,
+        "site_water_consumption_m3_per_year": 0,
+        "site_water_withdrawal_m3_per_year": 0,
+        "indirect_water_m3_per_year": 893089.4256199839
+      },
+      "diagnostics": {
+        "hours_free_cooling": 786,
+        "hours_mechanical": 7974,
+        "hours_condenser_below_domain_held_at_floor": 766,
+        "hours_condenser_above_domain": 0,
+        "hours_plr_below_0.25": 0,
+        "plr_max": 1,
+        "plr_min_mechanical": 0.7314510932398177,
+        "t_db_max_c": 46.2,
+        "chiller_rated_capacity_mw": 104.23669959613086,
+        "hours": 8760,
+        "max_tower_heat_balance_residual_mw": 0
+      },
+      "uncertainty": {
+        "samples": 1000,
+        "seed": 20261203,
+        "distribution": "triangular with the registry value as mode",
+        "outputs": {
+          "pue_annual": {
+            "p05": 1.5061743209717504,
+            "p50": 1.5443015407143876,
+            "p95": 1.599101467685287,
+            "mean": 1.5477545734982519,
+            "n": 1000
+          },
+          "wue_consumption_l_per_kwh_it": {
+            "p05": 0,
+            "p50": 0,
+            "p95": 0,
+            "mean": 0,
+            "n": 1000
+          },
+          "wue_withdrawal_l_per_kwh_it": {
+            "p05": 0,
+            "p50": 0,
+            "p95": 0,
+            "mean": 0,
+            "n": 1000
+          },
+          "total_water_consumption_per_kwh_it": {
+            "p05": 0.6082624231774545,
+            "p50": 2.4200047676312897,
+            "p95": 5.607091204782108,
+            "mean": 2.7063545554479576,
+            "n": 1000
+          }
+        },
+        "parameters_swept": [
+          "t_chw_supply",
+          "dt_approach_wet",
+          "dt_approach_dry",
+          "cycles_of_concentration",
+          "fan_specific_power_dry_cooler",
+          "fan_specific_power_tower",
+          "pump_specific_power_chw",
+          "pump_specific_power_cw",
+          "crah_specific_power",
+          "water_intensity_grid"
+        ],
+        "drivers": [
+          {
+            "parameter": "crah_specific_power",
+            "low": 0.08,
+            "high": 0.2,
+            "pue_swing": 0.13348274531744075,
+            "site_water_swing_l_per_kwh_it": 0,
+            "total_water_swing_l_per_kwh_it": 0.1035826103663342
+          },
+          {
+            "parameter": "t_chw_supply",
+            "low": 12.8,
+            "high": 16,
+            "pue_swing": 0.009097279060107821,
+            "site_water_swing_l_per_kwh_it": 0,
+            "total_water_swing_l_per_kwh_it": 0.0070594885506436444
+          },
+          {
+            "parameter": "dt_approach_dry",
+            "low": 3,
+            "high": 8,
+            "pue_swing": 0.008507720739426405,
+            "site_water_swing_l_per_kwh_it": 0,
+            "total_water_swing_l_per_kwh_it": 0.006601991293795129
+          },
+          {
+            "parameter": "pump_specific_power_chw",
+            "low": 0.0075,
+            "high": 0.015,
+            "pue_swing": 0.00834267158233959,
+            "site_water_swing_l_per_kwh_it": 0,
+            "total_water_swing_l_per_kwh_it": 0.0064739131478956935
+          },
+          {
+            "parameter": "fan_specific_power_dry_cooler",
+            "low": 0.03,
+            "high": 0.113,
+            "pue_swing": 0.003503753311118407,
+            "site_water_swing_l_per_kwh_it": 0,
+            "total_water_swing_l_per_kwh_it": 0.0027189125694275784
+          },
+          {
+            "parameter": "dt_approach_wet",
+            "low": 2.8,
+            "high": 3.9,
+            "pue_swing": 0,
+            "site_water_swing_l_per_kwh_it": 0,
+            "total_water_swing_l_per_kwh_it": 0
+          },
+          {
+            "parameter": "cycles_of_concentration",
+            "low": 2,
+            "high": 6,
+            "pue_swing": 0,
+            "site_water_swing_l_per_kwh_it": 0,
+            "total_water_swing_l_per_kwh_it": 0
+          },
+          {
+            "parameter": "fan_specific_power_tower",
+            "low": 0.0127,
+            "high": 0.0254,
+            "pue_swing": 0,
+            "site_water_swing_l_per_kwh_it": 0,
+            "total_water_swing_l_per_kwh_it": 0
+          },
+          {
+            "parameter": "pump_specific_power_cw",
+            "low": 0.008,
+            "high": 0.025,
+            "pue_swing": 0,
+            "site_water_swing_l_per_kwh_it": 0,
+            "total_water_swing_l_per_kwh_it": 0
+          },
+          {
+            "parameter": "water_intensity_grid",
+            "low": 0.004,
+            "high": 4.52,
+            "pue_swing": 0,
+            "site_water_swing_l_per_kwh_it": 0,
+            "total_water_swing_l_per_kwh_it": 6.923125926174827
+          }
+        ]
+      },
+      "parameters": [
+        {
+          "id": "chiller_curve_air_cooled",
+          "parameter": "Air-cooled chiller performance curves, >=528 kW (150 tons), ASHRAE 90.1 Appendix J Set B",
+          "value": {
+            "eir_t_c1": 0.807832,
+            "eir_t_c2": -0.029452,
+            "eir_t_c3": 0.001431,
+            "eir_t_c4": -0.002832,
+            "eir_t_c5": 0.000399,
+            "eir_t_c6": -0.000278,
+            "cap_t_c1": 0.794185,
+            "cap_t_c2": 0.060199,
+            "cap_t_c3": -0.002016,
+            "cap_t_c4": 0.006203,
+            "cap_t_c5": -0.000229,
+            "cap_t_c6": -0.000183,
+            "eir_plr_c1": 0.118081,
+            "eir_plr_c2": 0.107477,
+            "eir_plr_c3": 1.570838,
+            "eir_plr_c4": -0.794051,
+            "cop_rated": 2.985,
+            "chwt_rated_c": 7,
+            "cond_rated_c": 35,
+            "chwt_min_c": 4,
+            "chwt_max_c": 16,
+            "cond_min_c": 12.8,
+            "cond_max_c": 52
+          },
+          "unit": "dimensionless coefficients; temperatures degC",
+          "status": "retrieved",
+          "type": "sourced",
+          "location": null,
+          "year": 2022,
+          "source": {
+            "citation": "ANSI/ASHRAE/IES Addendum bd to ANSI/ASHRAE/IES Standard 90.1-2019, Normative Appendix J 'Sets of Performance Curves', ASHRAE, approved 31 May 2022",
+            "url": "https://www.ashrae.org/file%20library/technical%20resources/standards%20and%20guidelines/standards%20addenda/90_1_2019_bd_20220531.pdf",
+            "accessed": "2026-12-03T00:00:00",
+            "locator": "Table J-5 (SI) Set B 'Air-cooled >=528 kW, 2.985 FL, 4.137 IPLV.SI Path A'; domain Table J-3 (CHWT 4-16 C, OAT 12.8-52 C, rated 7 / 35 C); equations Appendix J1.1",
+            "tier": 2
+          },
+          "uncertainty": {
+            "distribution": null,
+            "low": null,
+            "high": null,
+            "basis": "Structural, not parametric: code-minimum curve, not validated by us above about 46 C. Phoenix design hours (TMY max about 46 C) sit inside the 52 C domain."
+          },
+          "confidence": "medium",
+          "sensitivity": "driving",
+          "notes": "VERIFIED 2026-12-03 against the ASHRAE addendum bd PDF, read at the direction of the user (user asked for the file to be downloaded and read; see CLAUDE.md rule 4): all 18 coefficients, the rated full-load COP and the Table J-3 domain match this record cell for cell. Form: EIR-f-T and CAP-f-T biquadratic c1 + c2*X + c3*X^2 + c4*Y + c5*Y^2 + c6*X*Y with X = leaving chilled-water temperature and Y = outdoor-air dry-bulb (degC); EIR-f-PLR cubic c1 + c2*P + c3*P^2 + c4*P^3. Operating capacity = rated x CAP-f-T; operating power = capacity x EIR-f-T x EIR-f-PLR x (rated power / rated capacity). Rated COP 2.985 is from the SI copy of Table J-5 (the I-P copy says 10.1 EER = COP 2.96). Evaluation at rated point: EIR-f-T 0.9933, CAP-f-T 1.0085, EIR-f-PLR 1.0023. Includes the condenser fans of a packaged air-cooled chiller. Supersedes chiller_cop_curve for this architecture. Table J-5 (SI, Path A) coefficients transcribed by reading rendered page images; signs checked by evaluating the curves at the rated point (all within 1% of 1.0). The addendum contains two Table J-5 copies (I-P rating text and SI rating text); coefficients matched visually for the sets used, but no automated cell-by-cell diff was run. FL ratings are unlabelled in the table; they are read as COP (W/W) because 6.286 = 3.517 / 0.560 kW per ton. These are CODE-MINIMUM (Path A) performance curves for Section 11 budget-building simulation, not data-center-specific or best-in-class chillers, and the water-side and air-side domains are stated in Table J-3 (recorded in this value as *_min / *_max). Do not evaluate outside that domain.",
+          "supersedes": null,
+          "derived_from": []
+        },
+        {
+          "id": "crah_specific_power",
+          "parameter": "Air-handling fan power per unit air-side heat removed",
+          "value": 0.12,
+          "unit": "kW/kW_th",
+          "status": "retrieved",
+          "type": "assumed",
+          "location": null,
+          "year": 2024,
+          "source": {
+            "citation": "Van Geet, O. and Sickinger, D. Best Practices Guide for Energy-Efficient Data Center Design, US DOE FEMP / NREL, revised July 2024",
+            "url": "https://www.energy.gov/sites/default/files/2024-07/best-practice-guide-data-center-design.pdf",
+            "accessed": "2026-12-03T00:00:00",
+            "locator": "Section 8.6 Airflow Efficiency: Standard 1.25, Good 0.75, Better 0.5 W/cfm (the source prints 'kW/cfm' for Better, a typo for W/cfm)",
+            "tier": 1
+          },
+          "uncertainty": {
+            "distribution": "triangular",
+            "low": 0.08,
+            "high": 0.2,
+            "basis": "W/cfm read from the guide, converted with an assumed 20 F (11 K) air-side delta-T, about 158 cfm per kW_IT: 0.5 -> 0.08, 0.75 -> 0.12, 1.25 -> 0.20 kW per kW. Scales inversely with delta-T."
+          },
+          "confidence": "medium",
+          "sensitivity": "moderate",
+          "notes": "Type is assumed: the W/cfm tiers are read, but the kW per kW_th conversion needs an air delta-T that no source gave, and the guide describes total airflow power across the supply-to-return path, not only the CRAH fan. Value is the 'Good' tier.",
+          "supersedes": null,
+          "derived_from": []
+        },
+        {
+          "id": "dt_approach_dry",
+          "parameter": "Dry cooler approach to ambient dry-bulb at design",
+          "value": 5.5,
+          "unit": "K",
+          "status": "retrieved",
+          "type": "assumed",
+          "location": null,
+          "year": 2011,
+          "source": {
+            "citation": "Coles, H., Ellsworth, M., Martinez, D.J., et al. 'Hot' for Warm Water Cooling. LBNL-5128E, Lawrence Berkeley National Laboratory, August 2011",
+            "url": "https://eta-publications.lbl.gov/sites/default/files/lbnl-5128e.pdf",
+            "accessed": "2026-12-03T00:00:00",
+            "locator": "Table 2, 'Dry Fin Cooler: dry bulb temperature to liquid temp. leaving' = 5.5 C (10 F), footnote 2; Section 4: 'the approach temperature for a dry cooler is listed at 10 F'",
+            "tier": 1
+          },
+          "uncertainty": {
+            "distribution": "triangular",
+            "low": 3,
+            "high": 8,
+            "basis": "Analyst bounds for the sensitivity study, NOT sourced: LBNL says 10 F is 'what can be achieved with good design and not a best case', so a larger cooler can do better (low 3 K) and a smaller or fouled one worse (high 8 K)."
+          },
+          "confidence": "low",
+          "sensitivity": "driving",
+          "notes": "Type is assumed: the 5.5 K figure is read from the LBNL table, but that table's own footnote cites a dry-cooler vendor web site, and the 3-8 K range is analyst judgement. LBNL designs dry-cooler cases at 37.5 C dry-bulb, milder than Phoenix design days (43-46 C), so the approach is climate-independent but the design ambient is not. Distinct from dt_approach_wet.",
+          "supersedes": null,
+          "derived_from": []
+        },
+        {
+          "id": "dt_rated_dry_cooler",
+          "parameter": "Leaving-water minus entering-air temperature difference at which dry-cooler fan efficiency is rated",
+          "value": 5.556,
+          "unit": "K",
+          "status": "retrieved",
+          "type": "assumed",
+          "location": null,
+          "year": 2024,
+          "source": {
+            "citation": "Washington State Energy Code, WAC 51-11C-403327, Table C403.3.2(7) Heat rejection equipment minimum efficiency requirements (stated to replicate ASHRAE 90.1 Table 6.8.1-7), effective 15 Mar 2024",
+            "url": "https://lawfilesext.leg.wa.gov/Law/WAC/WAC%20%2051%20%20TITLE/WAC%20%2051%20-%2011C%20CHAPTER/WAC%20%2051%20-%2011C-403327.htm",
+            "accessed": "2026-12-03T00:00:00",
+            "locator": "Propeller or axial fan dry coolers: rated at 115 F entering water, 105 F leaving water, 95 F \"Entering wb\" AS PRINTED in the WAC table (a dry cooler physically rejects heat to dry-bulb air; the wb label is read as a typo); leaving water - 95 F = 10 F = 5.556 K",
+            "tier": 1
+          },
+          "uncertainty": {
+            "distribution": null,
+            "low": 4,
+            "high": 8,
+            "basis": "Analyst range. The cited table prints the 95 F air condition as 'Entering wb', not dry-bulb; an ASHRAE errata reportedly corrects this (search snippet only, never opened), so the dry-bulb reading is an assumption, not a retrieved fact. Range brackets the 10 F rating lift and a plausible alternative reading."
+          },
+          "confidence": "medium",
+          "sensitivity": "moderate",
+          "notes": "RELABELLED assumed 2026-12-03 after source audit (printed wb vs db). CORRECTED 2026-12-03 after independent review: this record previously held 11.1 K (ENTERING water minus air), which could not normalise the model's leaving-water-based operating difference; at the cooler's own rating point the model demanded about 200x rated airflow. It now uses the same definition as the operating term dT_lift = T_chw_supply - T_db: leaving water minus entering air. Normalises the fan-law airflow ratio in docs/methodology.md section 4.2: fan power scales with the cube of airflow, and airflow with load fraction divided by dT_lift / dT_rated. Same fetch-tool caveat as fan_specific_power_dry_cooler. The F-to-K arithmetic (x 5/9) is ours.",
+          "supersedes": null,
+          "derived_from": []
+        },
+        {
+          "id": "eta_distribution",
+          "parameter": "Electrical distribution efficiency, UPS output to rack",
+          "value": 0.95,
+          "unit": "fraction",
+          "status": "retrieved",
+          "type": "assumed",
+          "location": "United States",
+          "year": 2017,
+          "source": {
+            "citation": "Mathew, P., Sartor, D., et al. (2017). Data Center Metering and Resource Guide, Center of Expertise for Energy Efficiency in Data Centers, Lawrence Berkeley National Laboratory / US DOE FEMP, February 2017",
+            "url": "https://datacenters.lbl.gov/sites/default/files/DataCenterMeteringandResourceGuide_02072017.pdf",
+            "accessed": "2026-08-26T00:00:00",
+            "locator": "p. 7: \"In a PUE Level 1 calculation, electrical distribution system losses can be estimated. A typical number may be 10 percent of energy measured at the UPS output\"; p. 9 note 3: \"M2/.9 is based on an assumption of 10 percent loss in electrical distribution.\"",
+            "tier": 1
+          },
+          "uncertainty": {
+            "distribution": "triangular",
+            "low": 0.94,
+            "high": 0.98,
+            "basis": "Low = back-calculated by difference: LBNL's 10% whole-chain rule of thumb gives eta_chain ~ 0.90, and our retrieved eta_ups*eta_transformer = 0.966*0.990 = 0.9563, leaving 0.90/0.9563 = 0.941. High = 0.98, a modern 400 V busway feeding racks directly with no intermediate PDU step-down transformer. Value 0.95 sits between, representing a PDU with a transformer."
+          },
+          "confidence": "low",
+          "sensitivity": "moderate",
+          "notes": "WEAKEST OF THE THREE POWER-CHAIN RECORDS -- confidence deliberately low, and it should be superseded by a measured study as soon as one is found.\nTwo reasons for the caution. (1) The LBNL figure is a Level-1 ESTIMATION RULE for facilities that cannot meter properly -- the guide calls it an assumption in its own words -- not a measurement. (2) Its scope boundary does not match ours: LBNL's 10% is lumped across the whole electrical chain relative to UPS output, whereas this model decomposes the chain into three stages, so the value here is obtained BY DIFFERENCE from two other records. Superseding eta_ups or eta_transformer therefore changes what this record should be.\nHistory: the M1 lead named IEEE 493 (Gold Book). The user supplied it 2026-08-26 and it is a RELIABILITY standard with no distribution-efficiency content -- a lead written from a title rather than from the document (D-037). ASHRAE 90.4 is not a route we take (CLAUDE.md rule 4). Better sources, if found: a measured busway/PDU loss study, NEMA or UL conversion test data, or an I2R calculation from conductor sizing, which would be type=derived rather than assumed.",
+          "supersedes": null,
+          "derived_from": []
+        },
+        {
+          "id": "eta_transformer",
+          "parameter": "Transformer efficiency (lumped, all transformation stages)",
+          "value": 0.99,
+          "unit": "fraction",
+          "status": "retrieved",
+          "type": "assumed",
+          "location": null,
+          "year": 2016,
+          "source": {
+            "citation": "10 CFR 431.196, Energy conservation standards and their effective dates (distribution transformers), US Code of Federal Regulations",
+            "url": "https://www.law.cornell.edu/cfr/text/10/431.196",
+            "accessed": "2026-08-26T00:00:00",
+            "locator": "Liquid-immersed three-phase 2500 kVA = 99.53% and medium-voltage dry-type three-phase 2500 kVA (20-45 kV BIL) = 99.47%, both at 50% of nameplate load, manufactured 2016-01-01 to 2029-04-22",
+            "tier": 1
+          },
+          "uncertainty": {
+            "distribution": "triangular",
+            "low": 0.985,
+            "high": 0.995,
+            "basis": "A single stage at the federal minimum is 0.9953 (liquid-immersed, 2500 kVA, 50% load). A data centre chain has more than one transformation stage; two such stages compound to 0.9906, which sets the central value. High = one stage at code minimum. Low = two stages plus off-design derating, since the standard is defined at 50% load and the plant will not sit there."
+          },
+          "confidence": "medium",
+          "sensitivity": "moderate",
+          "notes": "Type is assumed, not sourced: 10 CFR 431.196 sets a REGULATORY FLOOR for equipment sold, not the efficiency of an as-built chain, and our methodology lumps every transformation stage into one term. The standard also rises on 2029-04-23 (2500 kVA liquid-immersed to 99.55%), which is inside this project's build horizon and is not yet reflected. NOTE: the largest utility-side step-down transformers are above the 2500 kVA scope of this rule and are governed separately -- the lumped figure spans both. Retrieved 2026-08-26.",
+          "supersedes": null,
+          "derived_from": []
+        },
+        {
+          "id": "eta_ups",
+          "parameter": "UPS efficiency at operating load",
+          "value": 0.966,
+          "unit": "fraction",
+          "status": "retrieved",
+          "type": "assumed",
+          "location": null,
+          "year": 2019,
+          "source": {
+            "citation": "ENERGY STAR Program Requirements Product Specification for Uninterruptible Power Supplies (UPSs), Eligibility Criteria Version 2.0, US EPA",
+            "url": "https://www.energystar.gov/sites/default/files/ENERGY%20STAR%20Uninterruptible%20Power%20Supplies%20Final%20Version%202.0%20Specification_2.pdf",
+            "accessed": "2026-08-26T00:00:00",
+            "locator": "Table 2, Ac-output UPS Minimum Average Efficiency Requirement, VFI column, P > 10,000 W",
+            "tier": 1
+          },
+          "uncertainty": {
+            "distribution": "triangular",
+            "low": 0.962,
+            "high": 0.97,
+            "basis": "Low = ENERGY STAR v2.0 minimum for a 500 kW VFI module (0.0058*ln(P)+0.886, P in W). High = Vertiv Liebert EXL S1 brochure SL-70645 p.5, \"double conversion efficiency of up to 97%\" (tier 3, vendor, \"up to\" with no load point stated). Value is the ENERGY STAR floor at a 1 MW module (0.966), i.e. code-minimum rather than best-in-class."
+          },
+          "confidence": "medium",
+          "sensitivity": "moderate",
+          "notes": "Type is assumed, not sourced: ENERGY STAR gives a CERTIFICATION MINIMUM, not an operating efficiency, and the vendor figure is an \"up to\" marketing claim. Neither IS the value, so the record is an engineering judgement bounded by two retrieved documents. VFI (double-conversion) is the right mode for a Class 1 data centre load; VFD/eco mode reaches >99% but does not condition power. CAVEAT: the ENERGY STAR EffAVG for P > 10 kW weights load points 25%:0.25, 50%:0.50, 75%:0.25, 100%:0 -- it assumes the UPS never runs at full load. A near-flat AI training load on an N+1 bus may sit outside that weighting. Retrieved 2026-08-26.",
+          "supersedes": null,
+          "derived_from": []
+        },
+        {
+          "id": "fan_specific_power_dry_cooler",
+          "parameter": "Dry-cooler fan electrical power per unit heat rejected, at rating conditions",
+          "value": 0.113,
+          "unit": "kW/kW_th",
+          "status": "retrieved",
+          "type": "assumed",
+          "location": null,
+          "year": 2024,
+          "source": {
+            "citation": "Washington State Energy Code, WAC 51-11C-403327, Table C403.3.2(7) Heat rejection equipment minimum efficiency requirements (stated in footnote i to be a replica of ASHRAE 90.1 Table 6.8.1-7), effective 15 Mar 2024",
+            "url": "https://lawfilesext.leg.wa.gov/Law/WAC/WAC%20%2051%20%20TITLE/WAC%20%2051%20-%2011C%20CHAPTER/WAC%20%2051%20-%2011C-403327.htm",
+            "accessed": "2026-12-03T00:00:00",
+            "locator": "Propeller or axial fan dry coolers: >= 4.5 gpm/hp at 115 F entering / 105 F leaving water, 95 F as printed (Entering wb; read as dry-bulb for a dry cooler)",
+            "tier": 1
+          },
+          "uncertainty": {
+            "distribution": "triangular",
+            "low": 0.03,
+            "high": 0.113,
+            "basis": "High = the code-minimum efficiency converted to specific power (4.5 gpm x 500 x 10 F = 22,500 Btu/h per hp; 0.7457 kW / 6.59 kW = 0.113). Low = analyst bound for a well-designed, oversized cooler; NOT sourced."
+          },
+          "confidence": "low",
+          "sensitivity": "moderate",
+          "notes": "Type is assumed. A code MINIMUM efficiency is the worst fan power the code permits at the rating point; it is not what a real or best-in-class cooler draws, and the rating is on nameplate horsepower, not measured power. The value is therefore conservative for free-cooling hours. The page was read through a summarizing fetch tool, not as raw text; check the row against ASHRAE 90.1 Table 6.8.1-7 of the adopted edition before publication. Conversion arithmetic is ours. Replaces p_fan_rated (an absolute MW) for the specific-power model form.",
+          "supersedes": null,
+          "derived_from": []
+        },
+        {
+          "id": "it_utilization",
+          "parameter": "Annual mean IT power as a fraction of facility IT design load",
+          "value": 0.857,
+          "unit": "fraction",
+          "status": "retrieved",
+          "type": "derived",
+          "location": "United States",
+          "year": 2026,
+          "source": {
+            "citation": null,
+            "url": null,
+            "accessed": null,
+            "locator": null,
+            "tier": null
+          },
+          "uncertainty": {
+            "distribution": "triangular",
+            "low": 0.8125,
+            "high": 0.925,
+            "basis": "Propagated from the LBNL input ranges through u = U + (f_idle/f_op)(1-U). Low = U 0.75, f_idle 0.20, f_op 0.80. High = U 0.85, f_idle 0.30 (LBNL High Inference Energy sensitivity), f_op 0.60. The 0.50 idle fraction that industry experts suggested to LBNL is excluded from the range as an unverified anecdote; if adopted it would push u to about 0.97."
+          },
+          "confidence": "medium",
+          "sensitivity": "driving",
+          "notes": "RESOLVED 2026-08-26 (D-035). Derived, not sourced: no document reports this quantity, because it is defined against OUR C_it. LBNL reports a COMPUTE fraction (\"average computational intensity\"); this model needs a POWER fraction, and conflating them is a units error that looks like a lookup.\nDerivation, from LBNL's own model equation P_avg = P_rated*(f_op*U + f_idle*(1-U)): P_avg/P_rated       = 0.70*0.80 + 0.20*0.20 = 0.600 peak operational    = f_op                  = 0.700 C_it = design load  = peak operational draw (assumption S14, zero design margin) u = P_avg / C_it    = 0.600 / 0.700         = 0.857\nA nonzero design margin m scales this by 1/(1+m); S14 records that and its direction. Superseding any of the three derived_from records requires recomputing this one.",
+          "supersedes": null,
+          "derived_from": [
+            "ai_server_operational_power_fraction",
+            "ai_server_idle_power_fraction",
+            "ai_training_operational_time"
+          ]
+        },
+        {
+          "id": "p_aux_fraction",
+          "parameter": "Lighting, controls and office load as a fraction of IT load",
+          "value": 0.01,
+          "unit": "fraction",
+          "status": "retrieved",
+          "type": "assumed",
+          "location": "United States",
+          "year": 2017,
+          "source": {
+            "citation": "Mathew, P., Sartor, D., et al. (2017). Data Center Metering and Resource Guide, Center of Expertise for Energy Efficiency in Data Centers, Lawrence Berkeley National Laboratory / US DOE FEMP, February 2017",
+            "url": "https://datacenters.lbl.gov/sites/default/files/DataCenterMeteringandResourceGuide_02072017.pdf",
+            "accessed": "2026-08-26T00:00:00",
+            "locator": "p. 8: \"some of the infrastructure-related loads such as lighting and standby generator energy use were not considered to have significant value. Lighting energy is usually less than 1 percent of the total energy\"",
+            "tier": 1
+          },
+          "uncertainty": {
+            "distribution": "triangular",
+            "low": 0.005,
+            "high": 0.02,
+            "basis": "LBNL bounds LIGHTING at under 1% of TOTAL facility energy. Converting to this record's IT basis multiplies by PUE: at PUE 1.15 (LBNL 2025 figure for AI facilities) that is <1.15% of IT, at PUE 1.45 (national average) <1.45%. High = 0.02 leaves headroom for the controls and office load that the LBNL statement does not cover. Low = 0.005 for a lights-out facility with LED and occupancy control."
+          },
+          "confidence": "low",
+          "sensitivity": "negligible",
+          "notes": "SCOPE MISMATCH, STATED RATHER THAN HIDDEN. This record covers lighting + controls + office load; the LBNL source bounds LIGHTING ONLY. The controls and office component is not evidenced by any source we hold and is carried inside the upper bound of the range instead. Typed assumed rather than sourced for that reason, and because the source gives a BOUND (\"usually less than 1 percent\") rather than a value.\nThe figure is also on a total-energy basis and this record is on an IT basis, so the conversion runs through PUE -- which is an OUTPUT of this model. That circularity is tolerable only because sensitivity is negligible; it would not be acceptable for a driving parameter. Independent cross-check, not used as the citation: tier-4 sources quote 0.5-1.5 W/sqft lighting against a 90-130 W/sqft plug load, implying 0.5-1.7% of IT, consistent with the range recorded here.\nASHRAE 90.1 lighting power density tables would be the natural source and are not a route we take (CLAUDE.md rule 4). IECC or California Title 24 would improve this record.",
+          "supersedes": null,
+          "derived_from": []
+        },
+        {
+          "id": "pump_specific_power_chw",
+          "parameter": "Chilled-water pumping electrical power per unit cooling delivered (primary plus secondary)",
+          "value": 0.0125,
+          "unit": "kW/kW_th",
+          "status": "retrieved",
+          "type": "assumed",
+          "location": null,
+          "year": 2022,
+          "source": {
+            "citation": "ANSI/ASHRAE/IES Addendum bt to Standard 90.1-2019, Appendix G section G3.1.3.10 Chilled-Water Pumps, ASHRAE, 30 June 2022",
+            "url": "https://www.ashrae.org/file%20library/technical%20resources/standards%20and%20guidelines/standards%20addenda/90_1_2019_bt_20220630.pdf",
+            "accessed": "2026-12-03T00:00:00",
+            "locator": "G3.1.3.10: 'constant-volume primary pump power shall be modeled as 9 W/gpm ... and the variable-flow secondary pump power shall be modeled as 13 W/gpm at design conditions'",
+            "tier": 2
+          },
+          "uncertainty": {
+            "distribution": "triangular",
+            "low": 0.0075,
+            "high": 0.015,
+            "basis": "22 W/gpm combined converted at chilled-water delta-T of 12 F (0.0125 kW/kW), 20 F (0.0075) and 10 F (0.0150): kW/kW = 22 W/gpm x gpm_per_ton / 3.517 kW per ton, gpm_per_ton = 24 / delta-T[F]."
+          },
+          "confidence": "low",
+          "sensitivity": "moderate",
+          "notes": "VERIFIED 2026-12-03 against addendum bt PDF, read at the user's direction: G3.1.3.10 states 9 W/gpm primary and 13 W/gpm secondary at design conditions (and +3 W/gpm primary for an integrated fluid economizer, which this model does not use). Type is assumed: these are Appendix G BASELINE-building modeling defaults, not a design recommendation or measured data, and the delta-T that converts them is our assumption (12 F). Cited text is the addendum's wording of the baseline rule.",
+          "supersedes": null,
+          "derived_from": []
+        },
+        {
+          "id": "t_chw_supply",
+          "parameter": "Chilled-water supply temperature (both architectures)",
+          "value": 15,
+          "unit": "degC",
+          "status": "retrieved",
+          "type": "assumed",
+          "location": null,
+          "year": 2024,
+          "source": {
+            "citation": "Van Geet, O. and Sickinger, D. Best Practices Guide for Energy-Efficient Data Center Design, US DOE FEMP / NREL, revised July 2024",
+            "url": "https://www.energy.gov/sites/default/files/2024-07/best-practice-guide-data-center-design.pdf",
+            "accessed": "2026-12-03T00:00:00",
+            "locator": "Section 5.3.2 (p. 17): 'a medium-temperature, as opposed to low-temperature, chilled water loop design using a water supply temperature of 55 F or higher improves chiller efficiency'; Section 5.8: supply chilled water temperatures 'should be set as high as possible while maintaining the necessary cooling capacity'",
+            "tier": 1
+          },
+          "uncertainty": {
+            "distribution": "triangular",
+            "low": 12.8,
+            "high": 16,
+            "basis": "Low = 55 F (12.8 C), the DOE guide's floor for a medium-temperature loop. High = 16 C, the upper edge of the leaving-chilled-water-temperature domain of the ASHRAE 90.1 Appendix J chiller curves (Table J-3: 4-16 C), beyond which the curves would be extrapolated."
+          },
+          "confidence": "low",
+          "sensitivity": "driving",
+          "notes": "Type is assumed: the guide gives a floor (>= 55 F) and a direction (as high as possible), not a design value. 15 C is the analyst's choice inside the curve domain. A higher supply temperature widens the free-cooling window and improves chiller COP, so this is a driving sensitivity. It must stay <= 16 C unless the chiller curves are replaced.",
+          "supersedes": null,
+          "derived_from": []
+        },
+        {
+          "id": "water_intensity_grid",
+          "parameter": "Water consumed generating marginal grid electricity (indirect water), consumption basis",
+          "value": 0.776,
+          "unit": "L/kWh",
+          "status": "retrieved",
+          "type": "assumed",
+          "location": "Arizona (assumed gas combined-cycle marginal supply)",
+          "year": 2012,
+          "source": {
+            "citation": "Macknick, J., Newmark, R., Heath, G. and Hallett, K.C. Operational water consumption and withdrawal factors for electricity generating technologies: a review of existing literature. Environmental Research Letters 7 (2012) 045802",
+            "url": "https://openei.org/datasets/files/969/pub/1748-9326_7_4_045802.pdf",
+            "accessed": "2026-12-03T00:00:00",
+            "locator": "Table 2, natural gas, tower, combined cycle: median 205 gal/MWh (min 130, max 300, 6 sources); 205 x 0.003785 m3/gal = 0.776 m3/MWh = 0.776 L/kWh",
+            "tier": 1
+          },
+          "uncertainty": {
+            "distribution": "triangular",
+            "low": 0.004,
+            "high": 4.52,
+            "basis": "Low = utility-scale PV operational median (1 gal/MWh = 0.004 L/kWh, Macknick Table 1). High = 4.52 L/kWh, the LBNL 2024 US Data Center Energy Usage Report (LBNL-2001637, Dec 2024, ch. 5) 2023 national average for data-center electricity, consumption basis, which includes hydropower evaporation and is not Arizona-specific."
+          },
+          "confidence": "low",
+          "sensitivity": "driving",
+          "notes": "Type is assumed. The value is the Macknick gas-combined-cycle-with-tower median, chosen as a plausible proxy because the draft JETC guidebook (Part 5) reports APS and SRP resource plans adding gas; which utility serves the Mesa parcel is NOT established. No Arizona-specific or balancing-authority value was found: LBNL's Arizona factor is in a map figure that could not be read. The LBNL copy opened carried an EMBARGOED header; confirm against the published version. The range spans two orders of magnitude, so the indirect-water comparison between architectures is illustrative only and must be shown with this range, never as a point estimate.",
+          "supersedes": null,
+          "derived_from": []
+        }
+      ]
+    },
+    {
+      "architecture": "air_evaporative",
+      "inputs": {
+        "site_id": "mesa-apn-13505001",
+        "apn": "13505001",
+        "geometry_sha256": "324d5005d90b1149c5312f8618c16a6673eb8a965c78bcdc7f9510c56bb3e1aa",
+        "screening_sha256": "9b4ed13c986225bb1fb6e93943bd71c67086f917fd13853a9ad1e79078a2d034",
+        "it_capacity_mw": 100,
+        "rack_density_kw": 100,
+        "cooling_architecture": "air_evaporative"
+      },
+      "input_sha256": "2bcf6a40edc281377d8f44b3a2cc2c9c31382782ae8b61b336d26efe250b2d9c",
+      "design_hash": "8455383f183c05d9",
+      "stress": {
+        "hot_window": {
+          "start_hour_of_year": 4567,
+          "hours": 120,
+          "mean_dry_bulb_c": 37.89666666666667,
+          "max_dry_bulb_c": 46.2,
+          "pue": 1.4544292730010822,
+          "peak_facility_mw": 125.39779971211944,
+          "mean_facility_mw": 124.64458869619278,
+          "site_water_consumption_m3_per_day": 3893.5349908135126
+        },
+        "warm_shift": {
+          "delta_k": 4,
+          "pue_annual": 1.4087324496581226,
+          "peak_facility_mw": 126.01924793551656,
+          "facility_energy_mwh": 1057580.529396742,
+          "site_water_consumption_l_per_kwh_it": 1.8283165324610753
+        }
+      },
+      "metrics": {
+        "pue_annual": 1.3667314895118565,
+        "site_water_consumption_l_per_kwh_it": 1.7685102659723877,
+        "site_water_withdrawal_l_per_kwh_it": 2.6527653989585813,
+        "indirect_water_l_per_kwh_it": 1.0605836358612006,
+        "total_water_consumption_l_per_kwh_it": 2.8290939018335886,
+        "it_energy_mwh": 750732.0000000001,
+        "cooling_energy_mwh": 190967.66160377325,
+        "facility_energy_mwh": 1026049.0645842152,
+        "peak_facility_mw": 125.5783362765248,
+        "site_water_consumption_m3_per_year": 1327677.2489939828,
+        "site_water_withdrawal_m3_per_year": 1991515.8734909738,
+        "indirect_water_m3_per_year": 796214.074117351
+      },
+      "diagnostics": {
+        "hours_free_cooling": 4233,
+        "hours_mechanical": 4527,
+        "hours_condenser_below_domain_held_at_floor": 0,
+        "hours_condenser_above_domain": 0,
+        "hours_plr_below_0.25": 0,
+        "plr_max": 1,
+        "plr_min_mechanical": 0.9603838680308167,
+        "t_tower_max_c": 29.65638381615445,
+        "water_basis_all_heat_evaporated": 1,
+        "chiller_rated_capacity_mw": 84.50822765441205,
+        "hours": 8760,
+        "max_tower_heat_balance_residual_mw": 0
+      },
+      "uncertainty": {
+        "samples": 1000,
+        "seed": 20261203,
+        "distribution": "triangular with the registry value as mode",
+        "outputs": {
+          "pue_annual": {
+            "p05": 1.3434325054900824,
+            "p50": 1.382212114564126,
+            "p95": 1.436877575438897,
+            "mean": 1.3857851270502706,
+            "n": 1000
+          },
+          "wue_consumption_l_per_kwh_it": {
+            "p05": 1.7560163832374094,
+            "p50": 1.7683302613260743,
+            "p95": 1.7841728856067158,
+            "mean": 1.7690631263598051,
+            "n": 1000
+          },
+          "wue_withdrawal_l_per_kwh_it": {
+            "p05": 2.188888800633066,
+            "p50": 2.471334085356479,
+            "p95": 3.022808750863042,
+            "mean": 2.5225292524765854,
+            "n": 1000
+          },
+          "total_water_consumption_per_kwh_it": {
+            "p05": 2.3210491484215905,
+            "p50": 3.9201230707907895,
+            "p95": 6.772894371604716,
+            "mean": 4.192191795731222,
+            "n": 1000
+          }
+        },
+        "parameters_swept": [
+          "t_chw_supply",
+          "dt_approach_wet",
+          "dt_approach_dry",
+          "cycles_of_concentration",
+          "fan_specific_power_dry_cooler",
+          "fan_specific_power_tower",
+          "pump_specific_power_chw",
+          "pump_specific_power_cw",
+          "crah_specific_power",
+          "water_intensity_grid"
+        ],
+        "drivers": [
+          {
+            "parameter": "crah_specific_power",
+            "low": 0.08,
+            "high": 0.2,
+            "pue_swing": 0.13348274531744098,
+            "site_water_swing_l_per_kwh_it": 0,
+            "total_water_swing_l_per_kwh_it": 0.1035826103663342
+          },
+          {
+            "parameter": "t_chw_supply",
+            "low": 12.8,
+            "high": 16,
+            "pue_swing": 0.026662988062001736,
+            "site_water_swing_l_per_kwh_it": 0.037868259225973144,
+            "total_water_swing_l_per_kwh_it": 0.058558737962086216
+          },
+          {
+            "parameter": "pump_specific_power_cw",
+            "low": 0.008,
+            "high": 0.025,
+            "pue_swing": 0.020202903228001556,
+            "site_water_swing_l_per_kwh_it": 0,
+            "total_water_swing_l_per_kwh_it": 0.015677452904928835
+          },
+          {
+            "parameter": "fan_specific_power_tower",
+            "low": 0.0127,
+            "high": 0.0254,
+            "pue_swing": 0.013112128238260023,
+            "site_water_swing_l_per_kwh_it": 0,
+            "total_water_swing_l_per_kwh_it": 0.010175011512889576
+          },
+          {
+            "parameter": "dt_approach_wet",
+            "low": 2.8,
+            "high": 3.9,
+            "pue_swing": 0.010878578867264066,
+            "site_water_swing_l_per_kwh_it": 0.015503114566807863,
+            "total_water_swing_l_per_kwh_it": 0.023944891767804677
+          },
+          {
+            "parameter": "pump_specific_power_chw",
+            "low": 0.0075,
+            "high": 0.015,
+            "pue_swing": 0.008342671582340033,
+            "site_water_swing_l_per_kwh_it": 0,
+            "total_water_swing_l_per_kwh_it": 0.006473913147896138
+          },
+          {
+            "parameter": "dt_approach_dry",
+            "low": 3,
+            "high": 8,
+            "pue_swing": 0,
+            "site_water_swing_l_per_kwh_it": 0,
+            "total_water_swing_l_per_kwh_it": 0
+          },
+          {
+            "parameter": "cycles_of_concentration",
+            "low": 2,
+            "high": 6,
+            "pue_swing": 0,
+            "site_water_swing_l_per_kwh_it": 0,
+            "total_water_swing_l_per_kwh_it": 0
+          },
+          {
+            "parameter": "fan_specific_power_dry_cooler",
+            "low": 0.03,
+            "high": 0.113,
+            "pue_swing": 0,
+            "site_water_swing_l_per_kwh_it": 0,
+            "total_water_swing_l_per_kwh_it": 0
+          },
+          {
+            "parameter": "water_intensity_grid",
+            "low": 0.004,
+            "high": 4.52,
+            "pue_swing": 0,
+            "site_water_swing_l_per_kwh_it": 0,
+            "total_water_swing_l_per_kwh_it": 6.172159406635544
+          }
+        ]
+      },
+      "parameters": [
+        {
+          "id": "chiller_curve_water_cooled",
+          "parameter": "Liquid-cooled centrifugal chiller performance curves, >=2110 kW (600 tons), ASHRAE 90.1 Appendix J Set J",
+          "value": {
+            "eir_t_c1": 0.489242,
+            "eir_t_c2": -0.028851,
+            "eir_t_c3": 0.000973,
+            "eir_t_c4": 0.035835,
+            "eir_t_c5": -0.000477,
+            "eir_t_c6": 0.000096,
+            "cap_t_c1": 0.896806,
+            "cap_t_c2": 0.056739,
+            "cap_t_c3": -0.002544,
+            "cap_t_c4": -0.005536,
+            "cap_t_c5": -0.000105,
+            "cap_t_c6": 0.00047,
+            "eir_plr_c1": 0.290891,
+            "eir_plr_c2": 0.059366,
+            "eir_plr_c3": 0.649421,
+            "cop_rated": 6.286,
+            "chwt_rated_c": 7,
+            "cond_rated_c": 30,
+            "chwt_min_c": 4,
+            "chwt_max_c": 16,
+            "cond_min_c": 12.8,
+            "cond_max_c": 40
+          },
+          "unit": "dimensionless coefficients; temperatures degC",
+          "status": "retrieved",
+          "type": "sourced",
+          "location": null,
+          "year": 2022,
+          "source": {
+            "citation": "ANSI/ASHRAE/IES Addendum bd to ANSI/ASHRAE/IES Standard 90.1-2019, Normative Appendix J 'Sets of Performance Curves', ASHRAE, approved 31 May 2022",
+            "url": "https://www.ashrae.org/file%20library/technical%20resources/standards%20and%20guidelines/standards%20addenda/90_1_2019_bd_20220531.pdf",
+            "accessed": "2026-12-03T00:00:00",
+            "locator": "Table J-5 (SI) Set J 'Liquid-cooled centrifugal >=2110 kW, 6.286 FL, 7.041 IPLV.SI Path A' (I-P copy: >=400 and >=600 tons, 0.560 FL, 0.500 IPLV); domain Table J-3 (CHWT 4-16 C, entering condenser water 12.8-40 C, rated 7 / 30 C)",
+            "tier": 2
+          },
+          "uncertainty": {
+            "distribution": null,
+            "low": null,
+            "high": null,
+            "basis": "Structural, not parametric: code-minimum curve. Entering condenser temperature must be clipped to the 12.8-40 C domain; Phoenix TMY gives about 29 C at the top (wet-bulb 25 C + 3.8 K approach) and well below 12.8 C on winter nights."
+          },
+          "confidence": "medium",
+          "sensitivity": "driving",
+          "notes": "VERIFIED 2026-12-03 against the ASHRAE addendum bd PDF, read at the direction of the user (user asked for the file to be downloaded and read; see CLAUDE.md rule 4): all 18 coefficients, the rated full-load COP and the Table J-3 domain match this record cell for cell. Form as chiller_curve_air_cooled, but the part-load curve is QUADRATIC (c1 + c2*P + c3*P^2, Table J-3 type T2) and the second independent variable Y is ENTERING CONDENSER WATER temperature. Rated COP 6.286 = 3.517/0.560 kW per ton. Evaluation at rated point: EIR-f-T 1.0009, CAP-f-T 1.0074, EIR-f-PLR 0.9997. Chiller power only: tower fan and condenser/chilled-water pumps are separate registry records. Supersedes chiller_cop_curve for this architecture. Table J-5 (SI, Path A) coefficients transcribed by reading rendered page images; signs checked by evaluating the curves at the rated point (all within 1% of 1.0). The addendum contains two Table J-5 copies (I-P rating text and SI rating text); coefficients matched visually for the sets used, but the cell-by-cell comparison was later done by hand against the PDF (see VERIFIED above). FL ratings are unlabelled in the table; they are read as COP (W/W) because 6.286 = 3.517 / 0.560 kW per ton. These are CODE-MINIMUM (Path A) performance curves for Section 11 budget-building simulation, not data-center-specific or best-in-class chillers, and the water-side and air-side domains are stated in Table J-3 (recorded in this value as *_min / *_max). Do not evaluate outside that domain.",
+          "supersedes": null,
+          "derived_from": []
+        },
+        {
+          "id": "crah_specific_power",
+          "parameter": "Air-handling fan power per unit air-side heat removed",
+          "value": 0.12,
+          "unit": "kW/kW_th",
+          "status": "retrieved",
+          "type": "assumed",
+          "location": null,
+          "year": 2024,
+          "source": {
+            "citation": "Van Geet, O. and Sickinger, D. Best Practices Guide for Energy-Efficient Data Center Design, US DOE FEMP / NREL, revised July 2024",
+            "url": "https://www.energy.gov/sites/default/files/2024-07/best-practice-guide-data-center-design.pdf",
+            "accessed": "2026-12-03T00:00:00",
+            "locator": "Section 8.6 Airflow Efficiency: Standard 1.25, Good 0.75, Better 0.5 W/cfm (the source prints 'kW/cfm' for Better, a typo for W/cfm)",
+            "tier": 1
+          },
+          "uncertainty": {
+            "distribution": "triangular",
+            "low": 0.08,
+            "high": 0.2,
+            "basis": "W/cfm read from the guide, converted with an assumed 20 F (11 K) air-side delta-T, about 158 cfm per kW_IT: 0.5 -> 0.08, 0.75 -> 0.12, 1.25 -> 0.20 kW per kW. Scales inversely with delta-T."
+          },
+          "confidence": "medium",
+          "sensitivity": "moderate",
+          "notes": "Type is assumed: the W/cfm tiers are read, but the kW per kW_th conversion needs an air delta-T that no source gave, and the guide describes total airflow power across the supply-to-return path, not only the CRAH fan. Value is the 'Good' tier.",
+          "supersedes": null,
+          "derived_from": []
+        },
+        {
+          "id": "cycles_of_concentration",
+          "parameter": "Cooling tower cycles of concentration",
+          "value": 3,
+          "unit": "dimensionless",
+          "status": "retrieved",
+          "type": "assumed",
+          "location": "Phoenix, AZ",
+          "year": 2026,
+          "source": {
+            "citation": "US DOE FEMP, Best Management Practice #10: Cooling Tower Management (page updated 26 May 2026)",
+            "url": "https://www.energy.gov/node/849241",
+            "accessed": "2026-12-03T00:00:00",
+            "locator": "Body text: 'Many systems operate at two to four cycles of concentration, while six cycles or more may be possible.'",
+            "tier": 1
+          },
+          "uncertainty": {
+            "distribution": "triangular",
+            "low": 2,
+            "high": 6,
+            "basis": "Low = lower end of the FEMP typical band (2-4). High = FEMP 'six cycles or more may be possible'. Mode 3.0 is the middle of the typical band. FEMP also states raising CoC from 3 to 6 cuts makeup water about 20% and blowdown about 50%."
+          },
+          "confidence": "low",
+          "sensitivity": "driving",
+          "notes": "Type is assumed, not sourced: FEMP gives a generic range for cooling towers, not a design value for a Phoenix-area data center, and no source was found for the hardness-limited CoC of Phoenix/CAP makeup water. Phoenix distribution-system water, City of Phoenix 2025 Water Quality Report (https://phoenix.gov/waterqualityreport, 'Aesthetic Water Quality Analysis'): total hardness 172-302 ppm, TDS 464-716 ppm, alkalinity 121-167 ppm. This is a Phoenix sample range, not Mesa. CoC changes withdrawal, not consumption: consumption is approximately evaporation either way (docs/methodology.md section 4.2).",
+          "supersedes": null,
+          "derived_from": []
+        },
+        {
+          "id": "dt_approach_wet",
+          "parameter": "Cooling tower approach to ambient wet-bulb at design",
+          "value": 3.8,
+          "unit": "K",
+          "status": "retrieved",
+          "type": "sourced",
+          "location": null,
+          "year": 2011,
+          "source": {
+            "citation": "Coles, H., Ellsworth, M., Martinez, D.J., et al. 'Hot' for Warm Water Cooling. LBNL-5128E, Lawrence Berkeley National Laboratory, August 2011",
+            "url": "https://eta-publications.lbl.gov/sites/default/files/lbnl-5128e.pdf",
+            "accessed": "2026-12-03T00:00:00",
+            "locator": "Table 2, 'Open Cooling Tower: wet bulb temperature to water temp. leaving' = 3.8 C (7 F); footnote 1 cites the 1996 ASHRAE Systems and Equipment Handbook p. 36.2",
+            "tier": 1
+          },
+          "uncertainty": {
+            "distribution": "triangular",
+            "low": 2.8,
+            "high": 3.9,
+            "basis": "Range 5-7 F (2.8-3.9 K) from Van Geet and Sickinger, Best Practices Guide for Energy-Efficient Data Center Design, NREL/DOE FEMP, July 2024, section 5.3.2: 'a 5 F to 7 F approach cooling tower plant'. Value 3.8 K is the LBNL Table 2 figure."
+          },
+          "confidence": "medium",
+          "sensitivity": "driving",
+          "notes": "A design-point approach, applied as a constant in this model; real towers have a load- and wet-bulb-dependent approach. LBNL-5128E states its values are what can be achieved with good design, not measurements. Its design wet-bulb is 26.5 C. Distinct from dt_approach_dry.",
+          "supersedes": null,
+          "derived_from": []
+        },
+        {
+          "id": "eta_distribution",
+          "parameter": "Electrical distribution efficiency, UPS output to rack",
+          "value": 0.95,
+          "unit": "fraction",
+          "status": "retrieved",
+          "type": "assumed",
+          "location": "United States",
+          "year": 2017,
+          "source": {
+            "citation": "Mathew, P., Sartor, D., et al. (2017). Data Center Metering and Resource Guide, Center of Expertise for Energy Efficiency in Data Centers, Lawrence Berkeley National Laboratory / US DOE FEMP, February 2017",
+            "url": "https://datacenters.lbl.gov/sites/default/files/DataCenterMeteringandResourceGuide_02072017.pdf",
+            "accessed": "2026-08-26T00:00:00",
+            "locator": "p. 7: \"In a PUE Level 1 calculation, electrical distribution system losses can be estimated. A typical number may be 10 percent of energy measured at the UPS output\"; p. 9 note 3: \"M2/.9 is based on an assumption of 10 percent loss in electrical distribution.\"",
+            "tier": 1
+          },
+          "uncertainty": {
+            "distribution": "triangular",
+            "low": 0.94,
+            "high": 0.98,
+            "basis": "Low = back-calculated by difference: LBNL's 10% whole-chain rule of thumb gives eta_chain ~ 0.90, and our retrieved eta_ups*eta_transformer = 0.966*0.990 = 0.9563, leaving 0.90/0.9563 = 0.941. High = 0.98, a modern 400 V busway feeding racks directly with no intermediate PDU step-down transformer. Value 0.95 sits between, representing a PDU with a transformer."
+          },
+          "confidence": "low",
+          "sensitivity": "moderate",
+          "notes": "WEAKEST OF THE THREE POWER-CHAIN RECORDS -- confidence deliberately low, and it should be superseded by a measured study as soon as one is found.\nTwo reasons for the caution. (1) The LBNL figure is a Level-1 ESTIMATION RULE for facilities that cannot meter properly -- the guide calls it an assumption in its own words -- not a measurement. (2) Its scope boundary does not match ours: LBNL's 10% is lumped across the whole electrical chain relative to UPS output, whereas this model decomposes the chain into three stages, so the value here is obtained BY DIFFERENCE from two other records. Superseding eta_ups or eta_transformer therefore changes what this record should be.\nHistory: the M1 lead named IEEE 493 (Gold Book). The user supplied it 2026-08-26 and it is a RELIABILITY standard with no distribution-efficiency content -- a lead written from a title rather than from the document (D-037). ASHRAE 90.4 is not a route we take (CLAUDE.md rule 4). Better sources, if found: a measured busway/PDU loss study, NEMA or UL conversion test data, or an I2R calculation from conductor sizing, which would be type=derived rather than assumed.",
+          "supersedes": null,
+          "derived_from": []
+        },
+        {
+          "id": "eta_transformer",
+          "parameter": "Transformer efficiency (lumped, all transformation stages)",
+          "value": 0.99,
+          "unit": "fraction",
+          "status": "retrieved",
+          "type": "assumed",
+          "location": null,
+          "year": 2016,
+          "source": {
+            "citation": "10 CFR 431.196, Energy conservation standards and their effective dates (distribution transformers), US Code of Federal Regulations",
+            "url": "https://www.law.cornell.edu/cfr/text/10/431.196",
+            "accessed": "2026-08-26T00:00:00",
+            "locator": "Liquid-immersed three-phase 2500 kVA = 99.53% and medium-voltage dry-type three-phase 2500 kVA (20-45 kV BIL) = 99.47%, both at 50% of nameplate load, manufactured 2016-01-01 to 2029-04-22",
+            "tier": 1
+          },
+          "uncertainty": {
+            "distribution": "triangular",
+            "low": 0.985,
+            "high": 0.995,
+            "basis": "A single stage at the federal minimum is 0.9953 (liquid-immersed, 2500 kVA, 50% load). A data centre chain has more than one transformation stage; two such stages compound to 0.9906, which sets the central value. High = one stage at code minimum. Low = two stages plus off-design derating, since the standard is defined at 50% load and the plant will not sit there."
+          },
+          "confidence": "medium",
+          "sensitivity": "moderate",
+          "notes": "Type is assumed, not sourced: 10 CFR 431.196 sets a REGULATORY FLOOR for equipment sold, not the efficiency of an as-built chain, and our methodology lumps every transformation stage into one term. The standard also rises on 2029-04-23 (2500 kVA liquid-immersed to 99.55%), which is inside this project's build horizon and is not yet reflected. NOTE: the largest utility-side step-down transformers are above the 2500 kVA scope of this rule and are governed separately -- the lumped figure spans both. Retrieved 2026-08-26.",
+          "supersedes": null,
+          "derived_from": []
+        },
+        {
+          "id": "eta_ups",
+          "parameter": "UPS efficiency at operating load",
+          "value": 0.966,
+          "unit": "fraction",
+          "status": "retrieved",
+          "type": "assumed",
+          "location": null,
+          "year": 2019,
+          "source": {
+            "citation": "ENERGY STAR Program Requirements Product Specification for Uninterruptible Power Supplies (UPSs), Eligibility Criteria Version 2.0, US EPA",
+            "url": "https://www.energystar.gov/sites/default/files/ENERGY%20STAR%20Uninterruptible%20Power%20Supplies%20Final%20Version%202.0%20Specification_2.pdf",
+            "accessed": "2026-08-26T00:00:00",
+            "locator": "Table 2, Ac-output UPS Minimum Average Efficiency Requirement, VFI column, P > 10,000 W",
+            "tier": 1
+          },
+          "uncertainty": {
+            "distribution": "triangular",
+            "low": 0.962,
+            "high": 0.97,
+            "basis": "Low = ENERGY STAR v2.0 minimum for a 500 kW VFI module (0.0058*ln(P)+0.886, P in W). High = Vertiv Liebert EXL S1 brochure SL-70645 p.5, \"double conversion efficiency of up to 97%\" (tier 3, vendor, \"up to\" with no load point stated). Value is the ENERGY STAR floor at a 1 MW module (0.966), i.e. code-minimum rather than best-in-class."
+          },
+          "confidence": "medium",
+          "sensitivity": "moderate",
+          "notes": "Type is assumed, not sourced: ENERGY STAR gives a CERTIFICATION MINIMUM, not an operating efficiency, and the vendor figure is an \"up to\" marketing claim. Neither IS the value, so the record is an engineering judgement bounded by two retrieved documents. VFI (double-conversion) is the right mode for a Class 1 data centre load; VFD/eco mode reaches >99% but does not condition power. CAVEAT: the ENERGY STAR EffAVG for P > 10 kW weights load points 25%:0.25, 50%:0.50, 75%:0.25, 100%:0 -- it assumes the UPS never runs at full load. A near-flat AI training load on an N+1 bus may sit outside that weighting. Retrieved 2026-08-26.",
+          "supersedes": null,
+          "derived_from": []
+        },
+        {
+          "id": "fan_specific_power_tower",
+          "parameter": "Open cooling-tower fan electrical power per unit heat rejected, at rating conditions",
+          "value": 0.0127,
+          "unit": "kW/kW_th",
+          "status": "retrieved",
+          "type": "assumed",
+          "location": null,
+          "year": 2024,
+          "source": {
+            "citation": "Washington State Energy Code, WAC 51-11C-403327, Table C403.3.2(7) (replica of ASHRAE 90.1 Table 6.8.1-7), effective 15 Mar 2024",
+            "url": "https://lawfilesext.leg.wa.gov/Law/WAC/WAC%20%2051%20%20TITLE/WAC%20%2051%20-%2011C%20CHAPTER/WAC%20%2051%20-%2011C-403327.htm",
+            "accessed": "2026-12-03T00:00:00",
+            "locator": "Propeller or axial fan open-circuit cooling towers: >= 40.2 gpm/hp at 95 F entering / 85 F leaving water, 75 F entering wet bulb; centrifugal fan: >= 20.0 gpm/hp",
+            "tier": 1
+          },
+          "uncertainty": {
+            "distribution": "triangular",
+            "low": 0.0127,
+            "high": 0.0254,
+            "basis": "Low = axial-fan minimum efficiency (40.2 gpm x 500 x 10 F = 201,000 Btu/h per hp = 58.9 kW; 0.7457 / 58.9 = 0.0127). High = centrifugal-fan minimum efficiency (20.0 gpm/hp gives 0.0254)."
+          },
+          "confidence": "low",
+          "sensitivity": "moderate",
+          "notes": "Type is assumed: a code minimum efficiency at one rating point, on nameplate horsepower, applied here as a constant specific power scaled by the fan law with load. Same fetch-tool caveat as fan_specific_power_dry_cooler. Heat rejected by the tower is the chiller's evaporator load plus compressor power.",
+          "supersedes": null,
+          "derived_from": []
+        },
+        {
+          "id": "h_fg_water",
+          "parameter": "Latent heat of vaporization of water at tower operating temperature",
+          "value": 2.4298,
+          "unit": "MJ/kg",
+          "status": "verified",
+          "type": "derived",
+          "location": null,
+          "year": 2026,
+          "source": {
+            "citation": "NIST Chemistry WebBook, Thermophysical Properties of Fluid Systems: water, saturation properties (SatP), National Institute of Standards and Technology",
+            "url": "https://webbook.nist.gov/cgi/fluid.cgi?ID=C7732185&Type=SatP",
+            "accessed": "2026-12-03T00:00:00",
+            "locator": "Saturation table, enthalpy of liquid and vapor at 25, 30 and 35 C; h_fg = h_vapor - h_liquid",
+            "tier": 1
+          },
+          "uncertainty": {
+            "distribution": "uniform",
+            "low": 2.4179,
+            "high": 2.4417,
+            "basis": "Spans 35 C (2.4179 MJ/kg) to 25 C (2.4417 MJ/kg), the plausible tower water temperature band. Value is the 30 C figure."
+          },
+          "confidence": "high",
+          "sensitivity": "negligible",
+          "notes": "DERIVED: h_fg = h_vapor_water_30c - h_liquid_water_30c = 2.5555 - 0.12573 = 2.42977 MJ/kg, recorded rounded as 2.4298. NIST does not print h_fg in this table, so it is computed from the two sourced enthalpies. Verified 2026-12-03 against CoolProp: H(Q=1) - H(Q=0) for water gives 2441.7 / 2429.8 / 2417.9 kJ/kg at 25 / 30 / 35 C. Value is the 30 C figure; the uncertainty range spans 35 C to 25 C, the plausible tower water temperature band.",
+          "supersedes": null,
+          "derived_from": [
+            "h_liquid_water_30c",
+            "h_vapor_water_30c"
+          ]
+        },
+        {
+          "id": "it_utilization",
+          "parameter": "Annual mean IT power as a fraction of facility IT design load",
+          "value": 0.857,
+          "unit": "fraction",
+          "status": "retrieved",
+          "type": "derived",
+          "location": "United States",
+          "year": 2026,
+          "source": {
+            "citation": null,
+            "url": null,
+            "accessed": null,
+            "locator": null,
+            "tier": null
+          },
+          "uncertainty": {
+            "distribution": "triangular",
+            "low": 0.8125,
+            "high": 0.925,
+            "basis": "Propagated from the LBNL input ranges through u = U + (f_idle/f_op)(1-U). Low = U 0.75, f_idle 0.20, f_op 0.80. High = U 0.85, f_idle 0.30 (LBNL High Inference Energy sensitivity), f_op 0.60. The 0.50 idle fraction that industry experts suggested to LBNL is excluded from the range as an unverified anecdote; if adopted it would push u to about 0.97."
+          },
+          "confidence": "medium",
+          "sensitivity": "driving",
+          "notes": "RESOLVED 2026-08-26 (D-035). Derived, not sourced: no document reports this quantity, because it is defined against OUR C_it. LBNL reports a COMPUTE fraction (\"average computational intensity\"); this model needs a POWER fraction, and conflating them is a units error that looks like a lookup.\nDerivation, from LBNL's own model equation P_avg = P_rated*(f_op*U + f_idle*(1-U)): P_avg/P_rated       = 0.70*0.80 + 0.20*0.20 = 0.600 peak operational    = f_op                  = 0.700 C_it = design load  = peak operational draw (assumption S14, zero design margin) u = P_avg / C_it    = 0.600 / 0.700         = 0.857\nA nonzero design margin m scales this by 1/(1+m); S14 records that and its direction. Superseding any of the three derived_from records requires recomputing this one.",
+          "supersedes": null,
+          "derived_from": [
+            "ai_server_operational_power_fraction",
+            "ai_server_idle_power_fraction",
+            "ai_training_operational_time"
+          ]
+        },
+        {
+          "id": "p_aux_fraction",
+          "parameter": "Lighting, controls and office load as a fraction of IT load",
+          "value": 0.01,
+          "unit": "fraction",
+          "status": "retrieved",
+          "type": "assumed",
+          "location": "United States",
+          "year": 2017,
+          "source": {
+            "citation": "Mathew, P., Sartor, D., et al. (2017). Data Center Metering and Resource Guide, Center of Expertise for Energy Efficiency in Data Centers, Lawrence Berkeley National Laboratory / US DOE FEMP, February 2017",
+            "url": "https://datacenters.lbl.gov/sites/default/files/DataCenterMeteringandResourceGuide_02072017.pdf",
+            "accessed": "2026-08-26T00:00:00",
+            "locator": "p. 8: \"some of the infrastructure-related loads such as lighting and standby generator energy use were not considered to have significant value. Lighting energy is usually less than 1 percent of the total energy\"",
+            "tier": 1
+          },
+          "uncertainty": {
+            "distribution": "triangular",
+            "low": 0.005,
+            "high": 0.02,
+            "basis": "LBNL bounds LIGHTING at under 1% of TOTAL facility energy. Converting to this record's IT basis multiplies by PUE: at PUE 1.15 (LBNL 2025 figure for AI facilities) that is <1.15% of IT, at PUE 1.45 (national average) <1.45%. High = 0.02 leaves headroom for the controls and office load that the LBNL statement does not cover. Low = 0.005 for a lights-out facility with LED and occupancy control."
+          },
+          "confidence": "low",
+          "sensitivity": "negligible",
+          "notes": "SCOPE MISMATCH, STATED RATHER THAN HIDDEN. This record covers lighting + controls + office load; the LBNL source bounds LIGHTING ONLY. The controls and office component is not evidenced by any source we hold and is carried inside the upper bound of the range instead. Typed assumed rather than sourced for that reason, and because the source gives a BOUND (\"usually less than 1 percent\") rather than a value.\nThe figure is also on a total-energy basis and this record is on an IT basis, so the conversion runs through PUE -- which is an OUTPUT of this model. That circularity is tolerable only because sensitivity is negligible; it would not be acceptable for a driving parameter. Independent cross-check, not used as the citation: tier-4 sources quote 0.5-1.5 W/sqft lighting against a 90-130 W/sqft plug load, implying 0.5-1.7% of IT, consistent with the range recorded here.\nASHRAE 90.1 lighting power density tables would be the natural source and are not a route we take (CLAUDE.md rule 4). IECC or California Title 24 would improve this record.",
+          "supersedes": null,
+          "derived_from": []
+        },
+        {
+          "id": "pump_specific_power_chw",
+          "parameter": "Chilled-water pumping electrical power per unit cooling delivered (primary plus secondary)",
+          "value": 0.0125,
+          "unit": "kW/kW_th",
+          "status": "retrieved",
+          "type": "assumed",
+          "location": null,
+          "year": 2022,
+          "source": {
+            "citation": "ANSI/ASHRAE/IES Addendum bt to Standard 90.1-2019, Appendix G section G3.1.3.10 Chilled-Water Pumps, ASHRAE, 30 June 2022",
+            "url": "https://www.ashrae.org/file%20library/technical%20resources/standards%20and%20guidelines/standards%20addenda/90_1_2019_bt_20220630.pdf",
+            "accessed": "2026-12-03T00:00:00",
+            "locator": "G3.1.3.10: 'constant-volume primary pump power shall be modeled as 9 W/gpm ... and the variable-flow secondary pump power shall be modeled as 13 W/gpm at design conditions'",
+            "tier": 2
+          },
+          "uncertainty": {
+            "distribution": "triangular",
+            "low": 0.0075,
+            "high": 0.015,
+            "basis": "22 W/gpm combined converted at chilled-water delta-T of 12 F (0.0125 kW/kW), 20 F (0.0075) and 10 F (0.0150): kW/kW = 22 W/gpm x gpm_per_ton / 3.517 kW per ton, gpm_per_ton = 24 / delta-T[F]."
+          },
+          "confidence": "low",
+          "sensitivity": "moderate",
+          "notes": "VERIFIED 2026-12-03 against addendum bt PDF, read at the user's direction: G3.1.3.10 states 9 W/gpm primary and 13 W/gpm secondary at design conditions (and +3 W/gpm primary for an integrated fluid economizer, which this model does not use). Type is assumed: these are Appendix G BASELINE-building modeling defaults, not a design recommendation or measured data, and the delta-T that converts them is our assumption (12 F). Cited text is the addendum's wording of the baseline rule.",
+          "supersedes": null,
+          "derived_from": []
+        },
+        {
+          "id": "pump_specific_power_cw",
+          "parameter": "Condenser-water pumping electrical power per unit heat rejected by the tower",
+          "value": 0.015,
+          "unit": "kW/kW_th",
+          "status": "retrieved",
+          "type": "assumed",
+          "location": null,
+          "year": 2026,
+          "source": {
+            "citation": null,
+            "url": null,
+            "accessed": null,
+            "locator": null,
+            "tier": null
+          },
+          "uncertainty": {
+            "distribution": "triangular",
+            "low": 0.008,
+            "high": 0.025,
+            "basis": "Analyst judgement bound, NOT sourced. No primary source for condenser-water pump power was found in an opened document (the ASHRAE G3.1.3.11 text was not read)."
+          },
+          "confidence": "low",
+          "sensitivity": "moderate",
+          "notes": "ASSUMPTION WITHOUT A SOURCE, flagged on purpose. Set the same order of magnitude as the chilled-water pumping figure; condenser-water flow per kW of heat is larger than chilled-water flow but at lower head. Must enter the sensitivity study and be replaced if a primary source is retrieved. Reported results must label the evaporative architecture's pumping term as assumed.",
+          "supersedes": null,
+          "derived_from": []
+        },
+        {
+          "id": "rho_water",
+          "parameter": "Density of liquid water at tower operating temperature (30 C)",
+          "value": 995.61,
+          "unit": "kg/m3",
+          "status": "verified",
+          "type": "sourced",
+          "location": null,
+          "year": 2026,
+          "source": {
+            "citation": "NIST Chemistry WebBook, Thermophysical Properties of Fluid Systems: water, saturation properties (SatP), National Institute of Standards and Technology",
+            "url": "https://webbook.nist.gov/cgi/fluid.cgi?ID=C7732185&Type=SatP",
+            "accessed": "2026-12-03T00:00:00",
+            "locator": "Saturation table, density of liquid at 25 / 30 / 35 C = 997.00 / 995.61 / 993.99 kg/m3",
+            "tier": 1
+          },
+          "uncertainty": {
+            "distribution": "uniform",
+            "low": 993.99,
+            "high": 997,
+            "basis": "35 C to 25 C"
+          },
+          "confidence": "high",
+          "sensitivity": "negligible",
+          "notes": "Verified 2026-12-03 against CoolProp (D at saturated liquid) which gives 997.00 / 995.61 / 993.99 kg/m3 at 25 / 30 / 35 C. Used only to convert evaporated mass to volume.",
+          "supersedes": null,
+          "derived_from": []
+        },
+        {
+          "id": "t_chw_supply",
+          "parameter": "Chilled-water supply temperature (both architectures)",
+          "value": 15,
+          "unit": "degC",
+          "status": "retrieved",
+          "type": "assumed",
+          "location": null,
+          "year": 2024,
+          "source": {
+            "citation": "Van Geet, O. and Sickinger, D. Best Practices Guide for Energy-Efficient Data Center Design, US DOE FEMP / NREL, revised July 2024",
+            "url": "https://www.energy.gov/sites/default/files/2024-07/best-practice-guide-data-center-design.pdf",
+            "accessed": "2026-12-03T00:00:00",
+            "locator": "Section 5.3.2 (p. 17): 'a medium-temperature, as opposed to low-temperature, chilled water loop design using a water supply temperature of 55 F or higher improves chiller efficiency'; Section 5.8: supply chilled water temperatures 'should be set as high as possible while maintaining the necessary cooling capacity'",
+            "tier": 1
+          },
+          "uncertainty": {
+            "distribution": "triangular",
+            "low": 12.8,
+            "high": 16,
+            "basis": "Low = 55 F (12.8 C), the DOE guide's floor for a medium-temperature loop. High = 16 C, the upper edge of the leaving-chilled-water-temperature domain of the ASHRAE 90.1 Appendix J chiller curves (Table J-3: 4-16 C), beyond which the curves would be extrapolated."
+          },
+          "confidence": "low",
+          "sensitivity": "driving",
+          "notes": "Type is assumed: the guide gives a floor (>= 55 F) and a direction (as high as possible), not a design value. 15 C is the analyst's choice inside the curve domain. A higher supply temperature widens the free-cooling window and improves chiller COP, so this is a driving sensitivity. It must stay <= 16 C unless the chiller curves are replaced.",
+          "supersedes": null,
+          "derived_from": []
+        },
+        {
+          "id": "water_intensity_grid",
+          "parameter": "Water consumed generating marginal grid electricity (indirect water), consumption basis",
+          "value": 0.776,
+          "unit": "L/kWh",
+          "status": "retrieved",
+          "type": "assumed",
+          "location": "Arizona (assumed gas combined-cycle marginal supply)",
+          "year": 2012,
+          "source": {
+            "citation": "Macknick, J., Newmark, R., Heath, G. and Hallett, K.C. Operational water consumption and withdrawal factors for electricity generating technologies: a review of existing literature. Environmental Research Letters 7 (2012) 045802",
+            "url": "https://openei.org/datasets/files/969/pub/1748-9326_7_4_045802.pdf",
+            "accessed": "2026-12-03T00:00:00",
+            "locator": "Table 2, natural gas, tower, combined cycle: median 205 gal/MWh (min 130, max 300, 6 sources); 205 x 0.003785 m3/gal = 0.776 m3/MWh = 0.776 L/kWh",
+            "tier": 1
+          },
+          "uncertainty": {
+            "distribution": "triangular",
+            "low": 0.004,
+            "high": 4.52,
+            "basis": "Low = utility-scale PV operational median (1 gal/MWh = 0.004 L/kWh, Macknick Table 1). High = 4.52 L/kWh, the LBNL 2024 US Data Center Energy Usage Report (LBNL-2001637, Dec 2024, ch. 5) 2023 national average for data-center electricity, consumption basis, which includes hydropower evaporation and is not Arizona-specific."
+          },
+          "confidence": "low",
+          "sensitivity": "driving",
+          "notes": "Type is assumed. The value is the Macknick gas-combined-cycle-with-tower median, chosen as a plausible proxy because the draft JETC guidebook (Part 5) reports APS and SRP resource plans adding gas; which utility serves the Mesa parcel is NOT established. No Arizona-specific or balancing-authority value was found: LBNL's Arizona factor is in a map figure that could not be read. The LBNL copy opened carried an EMBARGOED header; confirm against the published version. The range spans two orders of magnitude, so the indirect-water comparison between architectures is illustrative only and must be shown with this range, never as a point estimate.",
+          "supersedes": null,
+          "derived_from": []
+        }
+      ]
+    },
+    {
+      "architecture": "chilled_water_air_cooled",
+      "inputs": {
+        "site_id": "mesa-apn-13505001",
+        "apn": "13505001",
+        "geometry_sha256": "324d5005d90b1149c5312f8618c16a6673eb8a965c78bcdc7f9510c56bb3e1aa",
+        "screening_sha256": "9b4ed13c986225bb1fb6e93943bd71c67086f917fd13853a9ad1e79078a2d034",
+        "it_capacity_mw": 50,
+        "rack_density_kw": 100,
+        "cooling_architecture": "chilled_water_air_cooled"
+      },
+      "input_sha256": "2d2a947b1dbd27c7e0b190fe1edf8c4ec9732dc23d7ba9913b84b716418ffc53",
+      "design_hash": "885dfb13867d714c",
+      "stress": {
+        "hot_window": {
+          "start_hour_of_year": 4567,
+          "hours": 120,
+          "mean_dry_bulb_c": 37.89666666666667,
+          "max_dry_bulb_c": 46.2,
+          "pue": 1.6372102174710546,
+          "peak_facility_mw": 73.44543898234386,
+          "mean_facility_mw": 70.15445781863471,
+          "site_water_consumption_m3_per_day": 0
+        },
+        "warm_shift": {
+          "delta_k": 4,
+          "pue_annual": 1.5643041445743526,
+          "peak_facility_mw": 75.459665919628,
+          "facility_energy_mwh": 587186.5895322965,
+          "site_water_consumption_l_per_kwh_it": 0
+        }
+      },
+      "metrics": {
+        "pue_annual": 1.5330216842725484,
+        "site_water_consumption_l_per_kwh_it": 0,
+        "site_water_withdrawal_l_per_kwh_it": 0,
+        "indirect_water_l_per_kwh_it": 1.1896248269954974,
+        "total_water_consumption_l_per_kwh_it": 1.1896248269954974,
+        "it_energy_mwh": 375366.00000000006,
+        "cooling_energy_mwh": 157903.51604842843,
+        "facility_energy_mwh": 575444.2175386494,
+        "peak_facility_mw": 73.44543898234386,
+        "site_water_consumption_m3_per_year": 0,
+        "site_water_withdrawal_m3_per_year": 0,
+        "indirect_water_m3_per_year": 446544.71280999196
+      },
+      "diagnostics": {
+        "hours_free_cooling": 786,
+        "hours_mechanical": 7974,
+        "hours_condenser_below_domain_held_at_floor": 766,
+        "hours_condenser_above_domain": 0,
+        "hours_plr_below_0.25": 0,
+        "plr_max": 1,
+        "plr_min_mechanical": 0.7314510932398177,
+        "t_db_max_c": 46.2,
+        "chiller_rated_capacity_mw": 52.11834979806543,
+        "hours": 8760,
+        "max_tower_heat_balance_residual_mw": 0
+      },
+      "uncertainty": {
+        "samples": 1000,
+        "seed": 20261203,
+        "distribution": "triangular with the registry value as mode",
+        "outputs": {
+          "pue_annual": {
+            "p05": 1.5061743209717504,
+            "p50": 1.5443015407143876,
+            "p95": 1.599101467685287,
+            "mean": 1.5477545734982519,
+            "n": 1000
+          },
+          "wue_consumption_l_per_kwh_it": {
+            "p05": 0,
+            "p50": 0,
+            "p95": 0,
+            "mean": 0,
+            "n": 1000
+          },
+          "wue_withdrawal_l_per_kwh_it": {
+            "p05": 0,
+            "p50": 0,
+            "p95": 0,
+            "mean": 0,
+            "n": 1000
+          },
+          "total_water_consumption_per_kwh_it": {
+            "p05": 0.6082624231774545,
+            "p50": 2.4200047676312897,
+            "p95": 5.607091204782108,
+            "mean": 2.7063545554479576,
+            "n": 1000
+          }
+        },
+        "parameters_swept": [
+          "t_chw_supply",
+          "dt_approach_wet",
+          "dt_approach_dry",
+          "cycles_of_concentration",
+          "fan_specific_power_dry_cooler",
+          "fan_specific_power_tower",
+          "pump_specific_power_chw",
+          "pump_specific_power_cw",
+          "crah_specific_power",
+          "water_intensity_grid"
+        ],
+        "drivers": [
+          {
+            "parameter": "crah_specific_power",
+            "low": 0.08,
+            "high": 0.2,
+            "pue_swing": 0.13348274531744075,
+            "site_water_swing_l_per_kwh_it": 0,
+            "total_water_swing_l_per_kwh_it": 0.1035826103663342
+          },
+          {
+            "parameter": "t_chw_supply",
+            "low": 12.8,
+            "high": 16,
+            "pue_swing": 0.009097279060107821,
+            "site_water_swing_l_per_kwh_it": 0,
+            "total_water_swing_l_per_kwh_it": 0.0070594885506436444
+          },
+          {
+            "parameter": "dt_approach_dry",
+            "low": 3,
+            "high": 8,
+            "pue_swing": 0.008507720739426405,
+            "site_water_swing_l_per_kwh_it": 0,
+            "total_water_swing_l_per_kwh_it": 0.006601991293795129
+          },
+          {
+            "parameter": "pump_specific_power_chw",
+            "low": 0.0075,
+            "high": 0.015,
+            "pue_swing": 0.00834267158233959,
+            "site_water_swing_l_per_kwh_it": 0,
+            "total_water_swing_l_per_kwh_it": 0.0064739131478956935
+          },
+          {
+            "parameter": "fan_specific_power_dry_cooler",
+            "low": 0.03,
+            "high": 0.113,
+            "pue_swing": 0.003503753311118407,
+            "site_water_swing_l_per_kwh_it": 0,
+            "total_water_swing_l_per_kwh_it": 0.0027189125694275784
+          },
+          {
+            "parameter": "dt_approach_wet",
+            "low": 2.8,
+            "high": 3.9,
+            "pue_swing": 0,
+            "site_water_swing_l_per_kwh_it": 0,
+            "total_water_swing_l_per_kwh_it": 0
+          },
+          {
+            "parameter": "cycles_of_concentration",
+            "low": 2,
+            "high": 6,
+            "pue_swing": 0,
+            "site_water_swing_l_per_kwh_it": 0,
+            "total_water_swing_l_per_kwh_it": 0
+          },
+          {
+            "parameter": "fan_specific_power_tower",
+            "low": 0.0127,
+            "high": 0.0254,
+            "pue_swing": 0,
+            "site_water_swing_l_per_kwh_it": 0,
+            "total_water_swing_l_per_kwh_it": 0
+          },
+          {
+            "parameter": "pump_specific_power_cw",
+            "low": 0.008,
+            "high": 0.025,
+            "pue_swing": 0,
+            "site_water_swing_l_per_kwh_it": 0,
+            "total_water_swing_l_per_kwh_it": 0
+          },
+          {
+            "parameter": "water_intensity_grid",
+            "low": 0.004,
+            "high": 4.52,
+            "pue_swing": 0,
+            "site_water_swing_l_per_kwh_it": 0,
+            "total_water_swing_l_per_kwh_it": 6.923125926174827
+          }
+        ]
+      },
+      "parameters": [
+        {
+          "id": "chiller_curve_air_cooled",
+          "parameter": "Air-cooled chiller performance curves, >=528 kW (150 tons), ASHRAE 90.1 Appendix J Set B",
+          "value": {
+            "eir_t_c1": 0.807832,
+            "eir_t_c2": -0.029452,
+            "eir_t_c3": 0.001431,
+            "eir_t_c4": -0.002832,
+            "eir_t_c5": 0.000399,
+            "eir_t_c6": -0.000278,
+            "cap_t_c1": 0.794185,
+            "cap_t_c2": 0.060199,
+            "cap_t_c3": -0.002016,
+            "cap_t_c4": 0.006203,
+            "cap_t_c5": -0.000229,
+            "cap_t_c6": -0.000183,
+            "eir_plr_c1": 0.118081,
+            "eir_plr_c2": 0.107477,
+            "eir_plr_c3": 1.570838,
+            "eir_plr_c4": -0.794051,
+            "cop_rated": 2.985,
+            "chwt_rated_c": 7,
+            "cond_rated_c": 35,
+            "chwt_min_c": 4,
+            "chwt_max_c": 16,
+            "cond_min_c": 12.8,
+            "cond_max_c": 52
+          },
+          "unit": "dimensionless coefficients; temperatures degC",
+          "status": "retrieved",
+          "type": "sourced",
+          "location": null,
+          "year": 2022,
+          "source": {
+            "citation": "ANSI/ASHRAE/IES Addendum bd to ANSI/ASHRAE/IES Standard 90.1-2019, Normative Appendix J 'Sets of Performance Curves', ASHRAE, approved 31 May 2022",
+            "url": "https://www.ashrae.org/file%20library/technical%20resources/standards%20and%20guidelines/standards%20addenda/90_1_2019_bd_20220531.pdf",
+            "accessed": "2026-12-03T00:00:00",
+            "locator": "Table J-5 (SI) Set B 'Air-cooled >=528 kW, 2.985 FL, 4.137 IPLV.SI Path A'; domain Table J-3 (CHWT 4-16 C, OAT 12.8-52 C, rated 7 / 35 C); equations Appendix J1.1",
+            "tier": 2
+          },
+          "uncertainty": {
+            "distribution": null,
+            "low": null,
+            "high": null,
+            "basis": "Structural, not parametric: code-minimum curve, not validated by us above about 46 C. Phoenix design hours (TMY max about 46 C) sit inside the 52 C domain."
+          },
+          "confidence": "medium",
+          "sensitivity": "driving",
+          "notes": "VERIFIED 2026-12-03 against the ASHRAE addendum bd PDF, read at the direction of the user (user asked for the file to be downloaded and read; see CLAUDE.md rule 4): all 18 coefficients, the rated full-load COP and the Table J-3 domain match this record cell for cell. Form: EIR-f-T and CAP-f-T biquadratic c1 + c2*X + c3*X^2 + c4*Y + c5*Y^2 + c6*X*Y with X = leaving chilled-water temperature and Y = outdoor-air dry-bulb (degC); EIR-f-PLR cubic c1 + c2*P + c3*P^2 + c4*P^3. Operating capacity = rated x CAP-f-T; operating power = capacity x EIR-f-T x EIR-f-PLR x (rated power / rated capacity). Rated COP 2.985 is from the SI copy of Table J-5 (the I-P copy says 10.1 EER = COP 2.96). Evaluation at rated point: EIR-f-T 0.9933, CAP-f-T 1.0085, EIR-f-PLR 1.0023. Includes the condenser fans of a packaged air-cooled chiller. Supersedes chiller_cop_curve for this architecture. Table J-5 (SI, Path A) coefficients transcribed by reading rendered page images; signs checked by evaluating the curves at the rated point (all within 1% of 1.0). The addendum contains two Table J-5 copies (I-P rating text and SI rating text); coefficients matched visually for the sets used, but no automated cell-by-cell diff was run. FL ratings are unlabelled in the table; they are read as COP (W/W) because 6.286 = 3.517 / 0.560 kW per ton. These are CODE-MINIMUM (Path A) performance curves for Section 11 budget-building simulation, not data-center-specific or best-in-class chillers, and the water-side and air-side domains are stated in Table J-3 (recorded in this value as *_min / *_max). Do not evaluate outside that domain.",
+          "supersedes": null,
+          "derived_from": []
+        },
+        {
+          "id": "crah_specific_power",
+          "parameter": "Air-handling fan power per unit air-side heat removed",
+          "value": 0.12,
+          "unit": "kW/kW_th",
+          "status": "retrieved",
+          "type": "assumed",
+          "location": null,
+          "year": 2024,
+          "source": {
+            "citation": "Van Geet, O. and Sickinger, D. Best Practices Guide for Energy-Efficient Data Center Design, US DOE FEMP / NREL, revised July 2024",
+            "url": "https://www.energy.gov/sites/default/files/2024-07/best-practice-guide-data-center-design.pdf",
+            "accessed": "2026-12-03T00:00:00",
+            "locator": "Section 8.6 Airflow Efficiency: Standard 1.25, Good 0.75, Better 0.5 W/cfm (the source prints 'kW/cfm' for Better, a typo for W/cfm)",
+            "tier": 1
+          },
+          "uncertainty": {
+            "distribution": "triangular",
+            "low": 0.08,
+            "high": 0.2,
+            "basis": "W/cfm read from the guide, converted with an assumed 20 F (11 K) air-side delta-T, about 158 cfm per kW_IT: 0.5 -> 0.08, 0.75 -> 0.12, 1.25 -> 0.20 kW per kW. Scales inversely with delta-T."
+          },
+          "confidence": "medium",
+          "sensitivity": "moderate",
+          "notes": "Type is assumed: the W/cfm tiers are read, but the kW per kW_th conversion needs an air delta-T that no source gave, and the guide describes total airflow power across the supply-to-return path, not only the CRAH fan. Value is the 'Good' tier.",
+          "supersedes": null,
+          "derived_from": []
+        },
+        {
+          "id": "dt_approach_dry",
+          "parameter": "Dry cooler approach to ambient dry-bulb at design",
+          "value": 5.5,
+          "unit": "K",
+          "status": "retrieved",
+          "type": "assumed",
+          "location": null,
+          "year": 2011,
+          "source": {
+            "citation": "Coles, H., Ellsworth, M., Martinez, D.J., et al. 'Hot' for Warm Water Cooling. LBNL-5128E, Lawrence Berkeley National Laboratory, August 2011",
+            "url": "https://eta-publications.lbl.gov/sites/default/files/lbnl-5128e.pdf",
+            "accessed": "2026-12-03T00:00:00",
+            "locator": "Table 2, 'Dry Fin Cooler: dry bulb temperature to liquid temp. leaving' = 5.5 C (10 F), footnote 2; Section 4: 'the approach temperature for a dry cooler is listed at 10 F'",
+            "tier": 1
+          },
+          "uncertainty": {
+            "distribution": "triangular",
+            "low": 3,
+            "high": 8,
+            "basis": "Analyst bounds for the sensitivity study, NOT sourced: LBNL says 10 F is 'what can be achieved with good design and not a best case', so a larger cooler can do better (low 3 K) and a smaller or fouled one worse (high 8 K)."
+          },
+          "confidence": "low",
+          "sensitivity": "driving",
+          "notes": "Type is assumed: the 5.5 K figure is read from the LBNL table, but that table's own footnote cites a dry-cooler vendor web site, and the 3-8 K range is analyst judgement. LBNL designs dry-cooler cases at 37.5 C dry-bulb, milder than Phoenix design days (43-46 C), so the approach is climate-independent but the design ambient is not. Distinct from dt_approach_wet.",
+          "supersedes": null,
+          "derived_from": []
+        },
+        {
+          "id": "dt_rated_dry_cooler",
+          "parameter": "Leaving-water minus entering-air temperature difference at which dry-cooler fan efficiency is rated",
+          "value": 5.556,
+          "unit": "K",
+          "status": "retrieved",
+          "type": "assumed",
+          "location": null,
+          "year": 2024,
+          "source": {
+            "citation": "Washington State Energy Code, WAC 51-11C-403327, Table C403.3.2(7) Heat rejection equipment minimum efficiency requirements (stated to replicate ASHRAE 90.1 Table 6.8.1-7), effective 15 Mar 2024",
+            "url": "https://lawfilesext.leg.wa.gov/Law/WAC/WAC%20%2051%20%20TITLE/WAC%20%2051%20-%2011C%20CHAPTER/WAC%20%2051%20-%2011C-403327.htm",
+            "accessed": "2026-12-03T00:00:00",
+            "locator": "Propeller or axial fan dry coolers: rated at 115 F entering water, 105 F leaving water, 95 F \"Entering wb\" AS PRINTED in the WAC table (a dry cooler physically rejects heat to dry-bulb air; the wb label is read as a typo); leaving water - 95 F = 10 F = 5.556 K",
+            "tier": 1
+          },
+          "uncertainty": {
+            "distribution": null,
+            "low": 4,
+            "high": 8,
+            "basis": "Analyst range. The cited table prints the 95 F air condition as 'Entering wb', not dry-bulb; an ASHRAE errata reportedly corrects this (search snippet only, never opened), so the dry-bulb reading is an assumption, not a retrieved fact. Range brackets the 10 F rating lift and a plausible alternative reading."
+          },
+          "confidence": "medium",
+          "sensitivity": "moderate",
+          "notes": "RELABELLED assumed 2026-12-03 after source audit (printed wb vs db). CORRECTED 2026-12-03 after independent review: this record previously held 11.1 K (ENTERING water minus air), which could not normalise the model's leaving-water-based operating difference; at the cooler's own rating point the model demanded about 200x rated airflow. It now uses the same definition as the operating term dT_lift = T_chw_supply - T_db: leaving water minus entering air. Normalises the fan-law airflow ratio in docs/methodology.md section 4.2: fan power scales with the cube of airflow, and airflow with load fraction divided by dT_lift / dT_rated. Same fetch-tool caveat as fan_specific_power_dry_cooler. The F-to-K arithmetic (x 5/9) is ours.",
+          "supersedes": null,
+          "derived_from": []
+        },
+        {
+          "id": "eta_distribution",
+          "parameter": "Electrical distribution efficiency, UPS output to rack",
+          "value": 0.95,
+          "unit": "fraction",
+          "status": "retrieved",
+          "type": "assumed",
+          "location": "United States",
+          "year": 2017,
+          "source": {
+            "citation": "Mathew, P., Sartor, D., et al. (2017). Data Center Metering and Resource Guide, Center of Expertise for Energy Efficiency in Data Centers, Lawrence Berkeley National Laboratory / US DOE FEMP, February 2017",
+            "url": "https://datacenters.lbl.gov/sites/default/files/DataCenterMeteringandResourceGuide_02072017.pdf",
+            "accessed": "2026-08-26T00:00:00",
+            "locator": "p. 7: \"In a PUE Level 1 calculation, electrical distribution system losses can be estimated. A typical number may be 10 percent of energy measured at the UPS output\"; p. 9 note 3: \"M2/.9 is based on an assumption of 10 percent loss in electrical distribution.\"",
+            "tier": 1
+          },
+          "uncertainty": {
+            "distribution": "triangular",
+            "low": 0.94,
+            "high": 0.98,
+            "basis": "Low = back-calculated by difference: LBNL's 10% whole-chain rule of thumb gives eta_chain ~ 0.90, and our retrieved eta_ups*eta_transformer = 0.966*0.990 = 0.9563, leaving 0.90/0.9563 = 0.941. High = 0.98, a modern 400 V busway feeding racks directly with no intermediate PDU step-down transformer. Value 0.95 sits between, representing a PDU with a transformer."
+          },
+          "confidence": "low",
+          "sensitivity": "moderate",
+          "notes": "WEAKEST OF THE THREE POWER-CHAIN RECORDS -- confidence deliberately low, and it should be superseded by a measured study as soon as one is found.\nTwo reasons for the caution. (1) The LBNL figure is a Level-1 ESTIMATION RULE for facilities that cannot meter properly -- the guide calls it an assumption in its own words -- not a measurement. (2) Its scope boundary does not match ours: LBNL's 10% is lumped across the whole electrical chain relative to UPS output, whereas this model decomposes the chain into three stages, so the value here is obtained BY DIFFERENCE from two other records. Superseding eta_ups or eta_transformer therefore changes what this record should be.\nHistory: the M1 lead named IEEE 493 (Gold Book). The user supplied it 2026-08-26 and it is a RELIABILITY standard with no distribution-efficiency content -- a lead written from a title rather than from the document (D-037). ASHRAE 90.4 is not a route we take (CLAUDE.md rule 4). Better sources, if found: a measured busway/PDU loss study, NEMA or UL conversion test data, or an I2R calculation from conductor sizing, which would be type=derived rather than assumed.",
+          "supersedes": null,
+          "derived_from": []
+        },
+        {
+          "id": "eta_transformer",
+          "parameter": "Transformer efficiency (lumped, all transformation stages)",
+          "value": 0.99,
+          "unit": "fraction",
+          "status": "retrieved",
+          "type": "assumed",
+          "location": null,
+          "year": 2016,
+          "source": {
+            "citation": "10 CFR 431.196, Energy conservation standards and their effective dates (distribution transformers), US Code of Federal Regulations",
+            "url": "https://www.law.cornell.edu/cfr/text/10/431.196",
+            "accessed": "2026-08-26T00:00:00",
+            "locator": "Liquid-immersed three-phase 2500 kVA = 99.53% and medium-voltage dry-type three-phase 2500 kVA (20-45 kV BIL) = 99.47%, both at 50% of nameplate load, manufactured 2016-01-01 to 2029-04-22",
+            "tier": 1
+          },
+          "uncertainty": {
+            "distribution": "triangular",
+            "low": 0.985,
+            "high": 0.995,
+            "basis": "A single stage at the federal minimum is 0.9953 (liquid-immersed, 2500 kVA, 50% load). A data centre chain has more than one transformation stage; two such stages compound to 0.9906, which sets the central value. High = one stage at code minimum. Low = two stages plus off-design derating, since the standard is defined at 50% load and the plant will not sit there."
+          },
+          "confidence": "medium",
+          "sensitivity": "moderate",
+          "notes": "Type is assumed, not sourced: 10 CFR 431.196 sets a REGULATORY FLOOR for equipment sold, not the efficiency of an as-built chain, and our methodology lumps every transformation stage into one term. The standard also rises on 2029-04-23 (2500 kVA liquid-immersed to 99.55%), which is inside this project's build horizon and is not yet reflected. NOTE: the largest utility-side step-down transformers are above the 2500 kVA scope of this rule and are governed separately -- the lumped figure spans both. Retrieved 2026-08-26.",
+          "supersedes": null,
+          "derived_from": []
+        },
+        {
+          "id": "eta_ups",
+          "parameter": "UPS efficiency at operating load",
+          "value": 0.966,
+          "unit": "fraction",
+          "status": "retrieved",
+          "type": "assumed",
+          "location": null,
+          "year": 2019,
+          "source": {
+            "citation": "ENERGY STAR Program Requirements Product Specification for Uninterruptible Power Supplies (UPSs), Eligibility Criteria Version 2.0, US EPA",
+            "url": "https://www.energystar.gov/sites/default/files/ENERGY%20STAR%20Uninterruptible%20Power%20Supplies%20Final%20Version%202.0%20Specification_2.pdf",
+            "accessed": "2026-08-26T00:00:00",
+            "locator": "Table 2, Ac-output UPS Minimum Average Efficiency Requirement, VFI column, P > 10,000 W",
+            "tier": 1
+          },
+          "uncertainty": {
+            "distribution": "triangular",
+            "low": 0.962,
+            "high": 0.97,
+            "basis": "Low = ENERGY STAR v2.0 minimum for a 500 kW VFI module (0.0058*ln(P)+0.886, P in W). High = Vertiv Liebert EXL S1 brochure SL-70645 p.5, \"double conversion efficiency of up to 97%\" (tier 3, vendor, \"up to\" with no load point stated). Value is the ENERGY STAR floor at a 1 MW module (0.966), i.e. code-minimum rather than best-in-class."
+          },
+          "confidence": "medium",
+          "sensitivity": "moderate",
+          "notes": "Type is assumed, not sourced: ENERGY STAR gives a CERTIFICATION MINIMUM, not an operating efficiency, and the vendor figure is an \"up to\" marketing claim. Neither IS the value, so the record is an engineering judgement bounded by two retrieved documents. VFI (double-conversion) is the right mode for a Class 1 data centre load; VFD/eco mode reaches >99% but does not condition power. CAVEAT: the ENERGY STAR EffAVG for P > 10 kW weights load points 25%:0.25, 50%:0.50, 75%:0.25, 100%:0 -- it assumes the UPS never runs at full load. A near-flat AI training load on an N+1 bus may sit outside that weighting. Retrieved 2026-08-26.",
+          "supersedes": null,
+          "derived_from": []
+        },
+        {
+          "id": "fan_specific_power_dry_cooler",
+          "parameter": "Dry-cooler fan electrical power per unit heat rejected, at rating conditions",
+          "value": 0.113,
+          "unit": "kW/kW_th",
+          "status": "retrieved",
+          "type": "assumed",
+          "location": null,
+          "year": 2024,
+          "source": {
+            "citation": "Washington State Energy Code, WAC 51-11C-403327, Table C403.3.2(7) Heat rejection equipment minimum efficiency requirements (stated in footnote i to be a replica of ASHRAE 90.1 Table 6.8.1-7), effective 15 Mar 2024",
+            "url": "https://lawfilesext.leg.wa.gov/Law/WAC/WAC%20%2051%20%20TITLE/WAC%20%2051%20-%2011C%20CHAPTER/WAC%20%2051%20-%2011C-403327.htm",
+            "accessed": "2026-12-03T00:00:00",
+            "locator": "Propeller or axial fan dry coolers: >= 4.5 gpm/hp at 115 F entering / 105 F leaving water, 95 F as printed (Entering wb; read as dry-bulb for a dry cooler)",
+            "tier": 1
+          },
+          "uncertainty": {
+            "distribution": "triangular",
+            "low": 0.03,
+            "high": 0.113,
+            "basis": "High = the code-minimum efficiency converted to specific power (4.5 gpm x 500 x 10 F = 22,500 Btu/h per hp; 0.7457 kW / 6.59 kW = 0.113). Low = analyst bound for a well-designed, oversized cooler; NOT sourced."
+          },
+          "confidence": "low",
+          "sensitivity": "moderate",
+          "notes": "Type is assumed. A code MINIMUM efficiency is the worst fan power the code permits at the rating point; it is not what a real or best-in-class cooler draws, and the rating is on nameplate horsepower, not measured power. The value is therefore conservative for free-cooling hours. The page was read through a summarizing fetch tool, not as raw text; check the row against ASHRAE 90.1 Table 6.8.1-7 of the adopted edition before publication. Conversion arithmetic is ours. Replaces p_fan_rated (an absolute MW) for the specific-power model form.",
+          "supersedes": null,
+          "derived_from": []
+        },
+        {
+          "id": "it_utilization",
+          "parameter": "Annual mean IT power as a fraction of facility IT design load",
+          "value": 0.857,
+          "unit": "fraction",
+          "status": "retrieved",
+          "type": "derived",
+          "location": "United States",
+          "year": 2026,
+          "source": {
+            "citation": null,
+            "url": null,
+            "accessed": null,
+            "locator": null,
+            "tier": null
+          },
+          "uncertainty": {
+            "distribution": "triangular",
+            "low": 0.8125,
+            "high": 0.925,
+            "basis": "Propagated from the LBNL input ranges through u = U + (f_idle/f_op)(1-U). Low = U 0.75, f_idle 0.20, f_op 0.80. High = U 0.85, f_idle 0.30 (LBNL High Inference Energy sensitivity), f_op 0.60. The 0.50 idle fraction that industry experts suggested to LBNL is excluded from the range as an unverified anecdote; if adopted it would push u to about 0.97."
+          },
+          "confidence": "medium",
+          "sensitivity": "driving",
+          "notes": "RESOLVED 2026-08-26 (D-035). Derived, not sourced: no document reports this quantity, because it is defined against OUR C_it. LBNL reports a COMPUTE fraction (\"average computational intensity\"); this model needs a POWER fraction, and conflating them is a units error that looks like a lookup.\nDerivation, from LBNL's own model equation P_avg = P_rated*(f_op*U + f_idle*(1-U)): P_avg/P_rated       = 0.70*0.80 + 0.20*0.20 = 0.600 peak operational    = f_op                  = 0.700 C_it = design load  = peak operational draw (assumption S14, zero design margin) u = P_avg / C_it    = 0.600 / 0.700         = 0.857\nA nonzero design margin m scales this by 1/(1+m); S14 records that and its direction. Superseding any of the three derived_from records requires recomputing this one.",
+          "supersedes": null,
+          "derived_from": [
+            "ai_server_operational_power_fraction",
+            "ai_server_idle_power_fraction",
+            "ai_training_operational_time"
+          ]
+        },
+        {
+          "id": "p_aux_fraction",
+          "parameter": "Lighting, controls and office load as a fraction of IT load",
+          "value": 0.01,
+          "unit": "fraction",
+          "status": "retrieved",
+          "type": "assumed",
+          "location": "United States",
+          "year": 2017,
+          "source": {
+            "citation": "Mathew, P., Sartor, D., et al. (2017). Data Center Metering and Resource Guide, Center of Expertise for Energy Efficiency in Data Centers, Lawrence Berkeley National Laboratory / US DOE FEMP, February 2017",
+            "url": "https://datacenters.lbl.gov/sites/default/files/DataCenterMeteringandResourceGuide_02072017.pdf",
+            "accessed": "2026-08-26T00:00:00",
+            "locator": "p. 8: \"some of the infrastructure-related loads such as lighting and standby generator energy use were not considered to have significant value. Lighting energy is usually less than 1 percent of the total energy\"",
+            "tier": 1
+          },
+          "uncertainty": {
+            "distribution": "triangular",
+            "low": 0.005,
+            "high": 0.02,
+            "basis": "LBNL bounds LIGHTING at under 1% of TOTAL facility energy. Converting to this record's IT basis multiplies by PUE: at PUE 1.15 (LBNL 2025 figure for AI facilities) that is <1.15% of IT, at PUE 1.45 (national average) <1.45%. High = 0.02 leaves headroom for the controls and office load that the LBNL statement does not cover. Low = 0.005 for a lights-out facility with LED and occupancy control."
+          },
+          "confidence": "low",
+          "sensitivity": "negligible",
+          "notes": "SCOPE MISMATCH, STATED RATHER THAN HIDDEN. This record covers lighting + controls + office load; the LBNL source bounds LIGHTING ONLY. The controls and office component is not evidenced by any source we hold and is carried inside the upper bound of the range instead. Typed assumed rather than sourced for that reason, and because the source gives a BOUND (\"usually less than 1 percent\") rather than a value.\nThe figure is also on a total-energy basis and this record is on an IT basis, so the conversion runs through PUE -- which is an OUTPUT of this model. That circularity is tolerable only because sensitivity is negligible; it would not be acceptable for a driving parameter. Independent cross-check, not used as the citation: tier-4 sources quote 0.5-1.5 W/sqft lighting against a 90-130 W/sqft plug load, implying 0.5-1.7% of IT, consistent with the range recorded here.\nASHRAE 90.1 lighting power density tables would be the natural source and are not a route we take (CLAUDE.md rule 4). IECC or California Title 24 would improve this record.",
+          "supersedes": null,
+          "derived_from": []
+        },
+        {
+          "id": "pump_specific_power_chw",
+          "parameter": "Chilled-water pumping electrical power per unit cooling delivered (primary plus secondary)",
+          "value": 0.0125,
+          "unit": "kW/kW_th",
+          "status": "retrieved",
+          "type": "assumed",
+          "location": null,
+          "year": 2022,
+          "source": {
+            "citation": "ANSI/ASHRAE/IES Addendum bt to Standard 90.1-2019, Appendix G section G3.1.3.10 Chilled-Water Pumps, ASHRAE, 30 June 2022",
+            "url": "https://www.ashrae.org/file%20library/technical%20resources/standards%20and%20guidelines/standards%20addenda/90_1_2019_bt_20220630.pdf",
+            "accessed": "2026-12-03T00:00:00",
+            "locator": "G3.1.3.10: 'constant-volume primary pump power shall be modeled as 9 W/gpm ... and the variable-flow secondary pump power shall be modeled as 13 W/gpm at design conditions'",
+            "tier": 2
+          },
+          "uncertainty": {
+            "distribution": "triangular",
+            "low": 0.0075,
+            "high": 0.015,
+            "basis": "22 W/gpm combined converted at chilled-water delta-T of 12 F (0.0125 kW/kW), 20 F (0.0075) and 10 F (0.0150): kW/kW = 22 W/gpm x gpm_per_ton / 3.517 kW per ton, gpm_per_ton = 24 / delta-T[F]."
+          },
+          "confidence": "low",
+          "sensitivity": "moderate",
+          "notes": "VERIFIED 2026-12-03 against addendum bt PDF, read at the user's direction: G3.1.3.10 states 9 W/gpm primary and 13 W/gpm secondary at design conditions (and +3 W/gpm primary for an integrated fluid economizer, which this model does not use). Type is assumed: these are Appendix G BASELINE-building modeling defaults, not a design recommendation or measured data, and the delta-T that converts them is our assumption (12 F). Cited text is the addendum's wording of the baseline rule.",
+          "supersedes": null,
+          "derived_from": []
+        },
+        {
+          "id": "t_chw_supply",
+          "parameter": "Chilled-water supply temperature (both architectures)",
+          "value": 15,
+          "unit": "degC",
+          "status": "retrieved",
+          "type": "assumed",
+          "location": null,
+          "year": 2024,
+          "source": {
+            "citation": "Van Geet, O. and Sickinger, D. Best Practices Guide for Energy-Efficient Data Center Design, US DOE FEMP / NREL, revised July 2024",
+            "url": "https://www.energy.gov/sites/default/files/2024-07/best-practice-guide-data-center-design.pdf",
+            "accessed": "2026-12-03T00:00:00",
+            "locator": "Section 5.3.2 (p. 17): 'a medium-temperature, as opposed to low-temperature, chilled water loop design using a water supply temperature of 55 F or higher improves chiller efficiency'; Section 5.8: supply chilled water temperatures 'should be set as high as possible while maintaining the necessary cooling capacity'",
+            "tier": 1
+          },
+          "uncertainty": {
+            "distribution": "triangular",
+            "low": 12.8,
+            "high": 16,
+            "basis": "Low = 55 F (12.8 C), the DOE guide's floor for a medium-temperature loop. High = 16 C, the upper edge of the leaving-chilled-water-temperature domain of the ASHRAE 90.1 Appendix J chiller curves (Table J-3: 4-16 C), beyond which the curves would be extrapolated."
+          },
+          "confidence": "low",
+          "sensitivity": "driving",
+          "notes": "Type is assumed: the guide gives a floor (>= 55 F) and a direction (as high as possible), not a design value. 15 C is the analyst's choice inside the curve domain. A higher supply temperature widens the free-cooling window and improves chiller COP, so this is a driving sensitivity. It must stay <= 16 C unless the chiller curves are replaced.",
+          "supersedes": null,
+          "derived_from": []
+        },
+        {
+          "id": "water_intensity_grid",
+          "parameter": "Water consumed generating marginal grid electricity (indirect water), consumption basis",
+          "value": 0.776,
+          "unit": "L/kWh",
+          "status": "retrieved",
+          "type": "assumed",
+          "location": "Arizona (assumed gas combined-cycle marginal supply)",
+          "year": 2012,
+          "source": {
+            "citation": "Macknick, J., Newmark, R., Heath, G. and Hallett, K.C. Operational water consumption and withdrawal factors for electricity generating technologies: a review of existing literature. Environmental Research Letters 7 (2012) 045802",
+            "url": "https://openei.org/datasets/files/969/pub/1748-9326_7_4_045802.pdf",
+            "accessed": "2026-12-03T00:00:00",
+            "locator": "Table 2, natural gas, tower, combined cycle: median 205 gal/MWh (min 130, max 300, 6 sources); 205 x 0.003785 m3/gal = 0.776 m3/MWh = 0.776 L/kWh",
+            "tier": 1
+          },
+          "uncertainty": {
+            "distribution": "triangular",
+            "low": 0.004,
+            "high": 4.52,
+            "basis": "Low = utility-scale PV operational median (1 gal/MWh = 0.004 L/kWh, Macknick Table 1). High = 4.52 L/kWh, the LBNL 2024 US Data Center Energy Usage Report (LBNL-2001637, Dec 2024, ch. 5) 2023 national average for data-center electricity, consumption basis, which includes hydropower evaporation and is not Arizona-specific."
+          },
+          "confidence": "low",
+          "sensitivity": "driving",
+          "notes": "Type is assumed. The value is the Macknick gas-combined-cycle-with-tower median, chosen as a plausible proxy because the draft JETC guidebook (Part 5) reports APS and SRP resource plans adding gas; which utility serves the Mesa parcel is NOT established. No Arizona-specific or balancing-authority value was found: LBNL's Arizona factor is in a map figure that could not be read. The LBNL copy opened carried an EMBARGOED header; confirm against the published version. The range spans two orders of magnitude, so the indirect-water comparison between architectures is illustrative only and must be shown with this range, never as a point estimate.",
+          "supersedes": null,
+          "derived_from": []
+        }
+      ]
+    },
+    {
+      "architecture": "air_evaporative",
+      "inputs": {
+        "site_id": "mesa-apn-13505001",
+        "apn": "13505001",
+        "geometry_sha256": "324d5005d90b1149c5312f8618c16a6673eb8a965c78bcdc7f9510c56bb3e1aa",
+        "screening_sha256": "9b4ed13c986225bb1fb6e93943bd71c67086f917fd13853a9ad1e79078a2d034",
+        "it_capacity_mw": 50,
+        "rack_density_kw": 100,
+        "cooling_architecture": "air_evaporative"
+      },
+      "input_sha256": "4a98adc1807a41659ff8a2b8089c73973066aeb90a3a7dfa2469edd2f047eb2f",
+      "design_hash": "748417934334d1ef",
+      "stress": {
+        "hot_window": {
+          "start_hour_of_year": 4567,
+          "hours": 120,
+          "mean_dry_bulb_c": 37.89666666666667,
+          "max_dry_bulb_c": 46.2,
+          "pue": 1.4544292730010822,
+          "peak_facility_mw": 62.69889985605972,
+          "mean_facility_mw": 62.32229434809639,
+          "site_water_consumption_m3_per_day": 1946.7674954067563
+        },
+        "warm_shift": {
+          "delta_k": 4,
+          "pue_annual": 1.4087324496581226,
+          "peak_facility_mw": 63.00962396775828,
+          "facility_energy_mwh": 528790.264698371,
+          "site_water_consumption_l_per_kwh_it": 1.8283165324610753
+        }
+      },
+      "metrics": {
+        "pue_annual": 1.3667314895118565,
+        "site_water_consumption_l_per_kwh_it": 1.7685102659723877,
+        "site_water_withdrawal_l_per_kwh_it": 2.6527653989585813,
+        "indirect_water_l_per_kwh_it": 1.0605836358612006,
+        "total_water_consumption_l_per_kwh_it": 2.8290939018335886,
+        "it_energy_mwh": 375366.00000000006,
+        "cooling_energy_mwh": 95483.83080188662,
+        "facility_energy_mwh": 513024.5322921076,
+        "peak_facility_mw": 62.7891681382624,
+        "site_water_consumption_m3_per_year": 663838.6244969914,
+        "site_water_withdrawal_m3_per_year": 995757.9367454869,
+        "indirect_water_m3_per_year": 398107.0370586755
+      },
+      "diagnostics": {
+        "hours_free_cooling": 4233,
+        "hours_mechanical": 4527,
+        "hours_condenser_below_domain_held_at_floor": 0,
+        "hours_condenser_above_domain": 0,
+        "hours_plr_below_0.25": 0,
+        "plr_max": 1,
+        "plr_min_mechanical": 0.9603838680308167,
+        "t_tower_max_c": 29.65638381615445,
+        "water_basis_all_heat_evaporated": 1,
+        "chiller_rated_capacity_mw": 42.25411382720603,
+        "hours": 8760,
+        "max_tower_heat_balance_residual_mw": 0
+      },
+      "uncertainty": {
+        "samples": 1000,
+        "seed": 20261203,
+        "distribution": "triangular with the registry value as mode",
+        "outputs": {
+          "pue_annual": {
+            "p05": 1.3434325054900824,
+            "p50": 1.382212114564126,
+            "p95": 1.436877575438897,
+            "mean": 1.3857851270502706,
+            "n": 1000
+          },
+          "wue_consumption_l_per_kwh_it": {
+            "p05": 1.7560163832374094,
+            "p50": 1.7683302613260743,
+            "p95": 1.7841728856067158,
+            "mean": 1.7690631263598051,
+            "n": 1000
+          },
+          "wue_withdrawal_l_per_kwh_it": {
+            "p05": 2.188888800633066,
+            "p50": 2.471334085356479,
+            "p95": 3.022808750863042,
+            "mean": 2.5225292524765854,
+            "n": 1000
+          },
+          "total_water_consumption_per_kwh_it": {
+            "p05": 2.3210491484215905,
+            "p50": 3.9201230707907895,
+            "p95": 6.772894371604716,
+            "mean": 4.192191795731222,
+            "n": 1000
+          }
+        },
+        "parameters_swept": [
+          "t_chw_supply",
+          "dt_approach_wet",
+          "dt_approach_dry",
+          "cycles_of_concentration",
+          "fan_specific_power_dry_cooler",
+          "fan_specific_power_tower",
+          "pump_specific_power_chw",
+          "pump_specific_power_cw",
+          "crah_specific_power",
+          "water_intensity_grid"
+        ],
+        "drivers": [
+          {
+            "parameter": "crah_specific_power",
+            "low": 0.08,
+            "high": 0.2,
+            "pue_swing": 0.13348274531744098,
+            "site_water_swing_l_per_kwh_it": 0,
+            "total_water_swing_l_per_kwh_it": 0.1035826103663342
+          },
+          {
+            "parameter": "t_chw_supply",
+            "low": 12.8,
+            "high": 16,
+            "pue_swing": 0.026662988062001736,
+            "site_water_swing_l_per_kwh_it": 0.037868259225973144,
+            "total_water_swing_l_per_kwh_it": 0.058558737962086216
+          },
+          {
+            "parameter": "pump_specific_power_cw",
+            "low": 0.008,
+            "high": 0.025,
+            "pue_swing": 0.020202903228001556,
+            "site_water_swing_l_per_kwh_it": 0,
+            "total_water_swing_l_per_kwh_it": 0.015677452904928835
+          },
+          {
+            "parameter": "fan_specific_power_tower",
+            "low": 0.0127,
+            "high": 0.0254,
+            "pue_swing": 0.013112128238260023,
+            "site_water_swing_l_per_kwh_it": 0,
+            "total_water_swing_l_per_kwh_it": 0.010175011512889576
+          },
+          {
+            "parameter": "dt_approach_wet",
+            "low": 2.8,
+            "high": 3.9,
+            "pue_swing": 0.010878578867264066,
+            "site_water_swing_l_per_kwh_it": 0.015503114566807863,
+            "total_water_swing_l_per_kwh_it": 0.023944891767804677
+          },
+          {
+            "parameter": "pump_specific_power_chw",
+            "low": 0.0075,
+            "high": 0.015,
+            "pue_swing": 0.008342671582340033,
+            "site_water_swing_l_per_kwh_it": 0,
+            "total_water_swing_l_per_kwh_it": 0.006473913147896138
+          },
+          {
+            "parameter": "dt_approach_dry",
+            "low": 3,
+            "high": 8,
+            "pue_swing": 0,
+            "site_water_swing_l_per_kwh_it": 0,
+            "total_water_swing_l_per_kwh_it": 0
+          },
+          {
+            "parameter": "cycles_of_concentration",
+            "low": 2,
+            "high": 6,
+            "pue_swing": 0,
+            "site_water_swing_l_per_kwh_it": 0,
+            "total_water_swing_l_per_kwh_it": 0
+          },
+          {
+            "parameter": "fan_specific_power_dry_cooler",
+            "low": 0.03,
+            "high": 0.113,
+            "pue_swing": 0,
+            "site_water_swing_l_per_kwh_it": 0,
+            "total_water_swing_l_per_kwh_it": 0
+          },
+          {
+            "parameter": "water_intensity_grid",
+            "low": 0.004,
+            "high": 4.52,
+            "pue_swing": 0,
+            "site_water_swing_l_per_kwh_it": 0,
+            "total_water_swing_l_per_kwh_it": 6.172159406635544
+          }
+        ]
+      },
+      "parameters": [
+        {
+          "id": "chiller_curve_water_cooled",
+          "parameter": "Liquid-cooled centrifugal chiller performance curves, >=2110 kW (600 tons), ASHRAE 90.1 Appendix J Set J",
+          "value": {
+            "eir_t_c1": 0.489242,
+            "eir_t_c2": -0.028851,
+            "eir_t_c3": 0.000973,
+            "eir_t_c4": 0.035835,
+            "eir_t_c5": -0.000477,
+            "eir_t_c6": 0.000096,
+            "cap_t_c1": 0.896806,
+            "cap_t_c2": 0.056739,
+            "cap_t_c3": -0.002544,
+            "cap_t_c4": -0.005536,
+            "cap_t_c5": -0.000105,
+            "cap_t_c6": 0.00047,
+            "eir_plr_c1": 0.290891,
+            "eir_plr_c2": 0.059366,
+            "eir_plr_c3": 0.649421,
+            "cop_rated": 6.286,
+            "chwt_rated_c": 7,
+            "cond_rated_c": 30,
+            "chwt_min_c": 4,
+            "chwt_max_c": 16,
+            "cond_min_c": 12.8,
+            "cond_max_c": 40
+          },
+          "unit": "dimensionless coefficients; temperatures degC",
+          "status": "retrieved",
+          "type": "sourced",
+          "location": null,
+          "year": 2022,
+          "source": {
+            "citation": "ANSI/ASHRAE/IES Addendum bd to ANSI/ASHRAE/IES Standard 90.1-2019, Normative Appendix J 'Sets of Performance Curves', ASHRAE, approved 31 May 2022",
+            "url": "https://www.ashrae.org/file%20library/technical%20resources/standards%20and%20guidelines/standards%20addenda/90_1_2019_bd_20220531.pdf",
+            "accessed": "2026-12-03T00:00:00",
+            "locator": "Table J-5 (SI) Set J 'Liquid-cooled centrifugal >=2110 kW, 6.286 FL, 7.041 IPLV.SI Path A' (I-P copy: >=400 and >=600 tons, 0.560 FL, 0.500 IPLV); domain Table J-3 (CHWT 4-16 C, entering condenser water 12.8-40 C, rated 7 / 30 C)",
+            "tier": 2
+          },
+          "uncertainty": {
+            "distribution": null,
+            "low": null,
+            "high": null,
+            "basis": "Structural, not parametric: code-minimum curve. Entering condenser temperature must be clipped to the 12.8-40 C domain; Phoenix TMY gives about 29 C at the top (wet-bulb 25 C + 3.8 K approach) and well below 12.8 C on winter nights."
+          },
+          "confidence": "medium",
+          "sensitivity": "driving",
+          "notes": "VERIFIED 2026-12-03 against the ASHRAE addendum bd PDF, read at the direction of the user (user asked for the file to be downloaded and read; see CLAUDE.md rule 4): all 18 coefficients, the rated full-load COP and the Table J-3 domain match this record cell for cell. Form as chiller_curve_air_cooled, but the part-load curve is QUADRATIC (c1 + c2*P + c3*P^2, Table J-3 type T2) and the second independent variable Y is ENTERING CONDENSER WATER temperature. Rated COP 6.286 = 3.517/0.560 kW per ton. Evaluation at rated point: EIR-f-T 1.0009, CAP-f-T 1.0074, EIR-f-PLR 0.9997. Chiller power only: tower fan and condenser/chilled-water pumps are separate registry records. Supersedes chiller_cop_curve for this architecture. Table J-5 (SI, Path A) coefficients transcribed by reading rendered page images; signs checked by evaluating the curves at the rated point (all within 1% of 1.0). The addendum contains two Table J-5 copies (I-P rating text and SI rating text); coefficients matched visually for the sets used, but the cell-by-cell comparison was later done by hand against the PDF (see VERIFIED above). FL ratings are unlabelled in the table; they are read as COP (W/W) because 6.286 = 3.517 / 0.560 kW per ton. These are CODE-MINIMUM (Path A) performance curves for Section 11 budget-building simulation, not data-center-specific or best-in-class chillers, and the water-side and air-side domains are stated in Table J-3 (recorded in this value as *_min / *_max). Do not evaluate outside that domain.",
+          "supersedes": null,
+          "derived_from": []
+        },
+        {
+          "id": "crah_specific_power",
+          "parameter": "Air-handling fan power per unit air-side heat removed",
+          "value": 0.12,
+          "unit": "kW/kW_th",
+          "status": "retrieved",
+          "type": "assumed",
+          "location": null,
+          "year": 2024,
+          "source": {
+            "citation": "Van Geet, O. and Sickinger, D. Best Practices Guide for Energy-Efficient Data Center Design, US DOE FEMP / NREL, revised July 2024",
+            "url": "https://www.energy.gov/sites/default/files/2024-07/best-practice-guide-data-center-design.pdf",
+            "accessed": "2026-12-03T00:00:00",
+            "locator": "Section 8.6 Airflow Efficiency: Standard 1.25, Good 0.75, Better 0.5 W/cfm (the source prints 'kW/cfm' for Better, a typo for W/cfm)",
+            "tier": 1
+          },
+          "uncertainty": {
+            "distribution": "triangular",
+            "low": 0.08,
+            "high": 0.2,
+            "basis": "W/cfm read from the guide, converted with an assumed 20 F (11 K) air-side delta-T, about 158 cfm per kW_IT: 0.5 -> 0.08, 0.75 -> 0.12, 1.25 -> 0.20 kW per kW. Scales inversely with delta-T."
+          },
+          "confidence": "medium",
+          "sensitivity": "moderate",
+          "notes": "Type is assumed: the W/cfm tiers are read, but the kW per kW_th conversion needs an air delta-T that no source gave, and the guide describes total airflow power across the supply-to-return path, not only the CRAH fan. Value is the 'Good' tier.",
+          "supersedes": null,
+          "derived_from": []
+        },
+        {
+          "id": "cycles_of_concentration",
+          "parameter": "Cooling tower cycles of concentration",
+          "value": 3,
+          "unit": "dimensionless",
+          "status": "retrieved",
+          "type": "assumed",
+          "location": "Phoenix, AZ",
+          "year": 2026,
+          "source": {
+            "citation": "US DOE FEMP, Best Management Practice #10: Cooling Tower Management (page updated 26 May 2026)",
+            "url": "https://www.energy.gov/node/849241",
+            "accessed": "2026-12-03T00:00:00",
+            "locator": "Body text: 'Many systems operate at two to four cycles of concentration, while six cycles or more may be possible.'",
+            "tier": 1
+          },
+          "uncertainty": {
+            "distribution": "triangular",
+            "low": 2,
+            "high": 6,
+            "basis": "Low = lower end of the FEMP typical band (2-4). High = FEMP 'six cycles or more may be possible'. Mode 3.0 is the middle of the typical band. FEMP also states raising CoC from 3 to 6 cuts makeup water about 20% and blowdown about 50%."
+          },
+          "confidence": "low",
+          "sensitivity": "driving",
+          "notes": "Type is assumed, not sourced: FEMP gives a generic range for cooling towers, not a design value for a Phoenix-area data center, and no source was found for the hardness-limited CoC of Phoenix/CAP makeup water. Phoenix distribution-system water, City of Phoenix 2025 Water Quality Report (https://phoenix.gov/waterqualityreport, 'Aesthetic Water Quality Analysis'): total hardness 172-302 ppm, TDS 464-716 ppm, alkalinity 121-167 ppm. This is a Phoenix sample range, not Mesa. CoC changes withdrawal, not consumption: consumption is approximately evaporation either way (docs/methodology.md section 4.2).",
+          "supersedes": null,
+          "derived_from": []
+        },
+        {
+          "id": "dt_approach_wet",
+          "parameter": "Cooling tower approach to ambient wet-bulb at design",
+          "value": 3.8,
+          "unit": "K",
+          "status": "retrieved",
+          "type": "sourced",
+          "location": null,
+          "year": 2011,
+          "source": {
+            "citation": "Coles, H., Ellsworth, M., Martinez, D.J., et al. 'Hot' for Warm Water Cooling. LBNL-5128E, Lawrence Berkeley National Laboratory, August 2011",
+            "url": "https://eta-publications.lbl.gov/sites/default/files/lbnl-5128e.pdf",
+            "accessed": "2026-12-03T00:00:00",
+            "locator": "Table 2, 'Open Cooling Tower: wet bulb temperature to water temp. leaving' = 3.8 C (7 F); footnote 1 cites the 1996 ASHRAE Systems and Equipment Handbook p. 36.2",
+            "tier": 1
+          },
+          "uncertainty": {
+            "distribution": "triangular",
+            "low": 2.8,
+            "high": 3.9,
+            "basis": "Range 5-7 F (2.8-3.9 K) from Van Geet and Sickinger, Best Practices Guide for Energy-Efficient Data Center Design, NREL/DOE FEMP, July 2024, section 5.3.2: 'a 5 F to 7 F approach cooling tower plant'. Value 3.8 K is the LBNL Table 2 figure."
+          },
+          "confidence": "medium",
+          "sensitivity": "driving",
+          "notes": "A design-point approach, applied as a constant in this model; real towers have a load- and wet-bulb-dependent approach. LBNL-5128E states its values are what can be achieved with good design, not measurements. Its design wet-bulb is 26.5 C. Distinct from dt_approach_dry.",
+          "supersedes": null,
+          "derived_from": []
+        },
+        {
+          "id": "eta_distribution",
+          "parameter": "Electrical distribution efficiency, UPS output to rack",
+          "value": 0.95,
+          "unit": "fraction",
+          "status": "retrieved",
+          "type": "assumed",
+          "location": "United States",
+          "year": 2017,
+          "source": {
+            "citation": "Mathew, P., Sartor, D., et al. (2017). Data Center Metering and Resource Guide, Center of Expertise for Energy Efficiency in Data Centers, Lawrence Berkeley National Laboratory / US DOE FEMP, February 2017",
+            "url": "https://datacenters.lbl.gov/sites/default/files/DataCenterMeteringandResourceGuide_02072017.pdf",
+            "accessed": "2026-08-26T00:00:00",
+            "locator": "p. 7: \"In a PUE Level 1 calculation, electrical distribution system losses can be estimated. A typical number may be 10 percent of energy measured at the UPS output\"; p. 9 note 3: \"M2/.9 is based on an assumption of 10 percent loss in electrical distribution.\"",
+            "tier": 1
+          },
+          "uncertainty": {
+            "distribution": "triangular",
+            "low": 0.94,
+            "high": 0.98,
+            "basis": "Low = back-calculated by difference: LBNL's 10% whole-chain rule of thumb gives eta_chain ~ 0.90, and our retrieved eta_ups*eta_transformer = 0.966*0.990 = 0.9563, leaving 0.90/0.9563 = 0.941. High = 0.98, a modern 400 V busway feeding racks directly with no intermediate PDU step-down transformer. Value 0.95 sits between, representing a PDU with a transformer."
+          },
+          "confidence": "low",
+          "sensitivity": "moderate",
+          "notes": "WEAKEST OF THE THREE POWER-CHAIN RECORDS -- confidence deliberately low, and it should be superseded by a measured study as soon as one is found.\nTwo reasons for the caution. (1) The LBNL figure is a Level-1 ESTIMATION RULE for facilities that cannot meter properly -- the guide calls it an assumption in its own words -- not a measurement. (2) Its scope boundary does not match ours: LBNL's 10% is lumped across the whole electrical chain relative to UPS output, whereas this model decomposes the chain into three stages, so the value here is obtained BY DIFFERENCE from two other records. Superseding eta_ups or eta_transformer therefore changes what this record should be.\nHistory: the M1 lead named IEEE 493 (Gold Book). The user supplied it 2026-08-26 and it is a RELIABILITY standard with no distribution-efficiency content -- a lead written from a title rather than from the document (D-037). ASHRAE 90.4 is not a route we take (CLAUDE.md rule 4). Better sources, if found: a measured busway/PDU loss study, NEMA or UL conversion test data, or an I2R calculation from conductor sizing, which would be type=derived rather than assumed.",
+          "supersedes": null,
+          "derived_from": []
+        },
+        {
+          "id": "eta_transformer",
+          "parameter": "Transformer efficiency (lumped, all transformation stages)",
+          "value": 0.99,
+          "unit": "fraction",
+          "status": "retrieved",
+          "type": "assumed",
+          "location": null,
+          "year": 2016,
+          "source": {
+            "citation": "10 CFR 431.196, Energy conservation standards and their effective dates (distribution transformers), US Code of Federal Regulations",
+            "url": "https://www.law.cornell.edu/cfr/text/10/431.196",
+            "accessed": "2026-08-26T00:00:00",
+            "locator": "Liquid-immersed three-phase 2500 kVA = 99.53% and medium-voltage dry-type three-phase 2500 kVA (20-45 kV BIL) = 99.47%, both at 50% of nameplate load, manufactured 2016-01-01 to 2029-04-22",
+            "tier": 1
+          },
+          "uncertainty": {
+            "distribution": "triangular",
+            "low": 0.985,
+            "high": 0.995,
+            "basis": "A single stage at the federal minimum is 0.9953 (liquid-immersed, 2500 kVA, 50% load). A data centre chain has more than one transformation stage; two such stages compound to 0.9906, which sets the central value. High = one stage at code minimum. Low = two stages plus off-design derating, since the standard is defined at 50% load and the plant will not sit there."
+          },
+          "confidence": "medium",
+          "sensitivity": "moderate",
+          "notes": "Type is assumed, not sourced: 10 CFR 431.196 sets a REGULATORY FLOOR for equipment sold, not the efficiency of an as-built chain, and our methodology lumps every transformation stage into one term. The standard also rises on 2029-04-23 (2500 kVA liquid-immersed to 99.55%), which is inside this project's build horizon and is not yet reflected. NOTE: the largest utility-side step-down transformers are above the 2500 kVA scope of this rule and are governed separately -- the lumped figure spans both. Retrieved 2026-08-26.",
+          "supersedes": null,
+          "derived_from": []
+        },
+        {
+          "id": "eta_ups",
+          "parameter": "UPS efficiency at operating load",
+          "value": 0.966,
+          "unit": "fraction",
+          "status": "retrieved",
+          "type": "assumed",
+          "location": null,
+          "year": 2019,
+          "source": {
+            "citation": "ENERGY STAR Program Requirements Product Specification for Uninterruptible Power Supplies (UPSs), Eligibility Criteria Version 2.0, US EPA",
+            "url": "https://www.energystar.gov/sites/default/files/ENERGY%20STAR%20Uninterruptible%20Power%20Supplies%20Final%20Version%202.0%20Specification_2.pdf",
+            "accessed": "2026-08-26T00:00:00",
+            "locator": "Table 2, Ac-output UPS Minimum Average Efficiency Requirement, VFI column, P > 10,000 W",
+            "tier": 1
+          },
+          "uncertainty": {
+            "distribution": "triangular",
+            "low": 0.962,
+            "high": 0.97,
+            "basis": "Low = ENERGY STAR v2.0 minimum for a 500 kW VFI module (0.0058*ln(P)+0.886, P in W). High = Vertiv Liebert EXL S1 brochure SL-70645 p.5, \"double conversion efficiency of up to 97%\" (tier 3, vendor, \"up to\" with no load point stated). Value is the ENERGY STAR floor at a 1 MW module (0.966), i.e. code-minimum rather than best-in-class."
+          },
+          "confidence": "medium",
+          "sensitivity": "moderate",
+          "notes": "Type is assumed, not sourced: ENERGY STAR gives a CERTIFICATION MINIMUM, not an operating efficiency, and the vendor figure is an \"up to\" marketing claim. Neither IS the value, so the record is an engineering judgement bounded by two retrieved documents. VFI (double-conversion) is the right mode for a Class 1 data centre load; VFD/eco mode reaches >99% but does not condition power. CAVEAT: the ENERGY STAR EffAVG for P > 10 kW weights load points 25%:0.25, 50%:0.50, 75%:0.25, 100%:0 -- it assumes the UPS never runs at full load. A near-flat AI training load on an N+1 bus may sit outside that weighting. Retrieved 2026-08-26.",
+          "supersedes": null,
+          "derived_from": []
+        },
+        {
+          "id": "fan_specific_power_tower",
+          "parameter": "Open cooling-tower fan electrical power per unit heat rejected, at rating conditions",
+          "value": 0.0127,
+          "unit": "kW/kW_th",
+          "status": "retrieved",
+          "type": "assumed",
+          "location": null,
+          "year": 2024,
+          "source": {
+            "citation": "Washington State Energy Code, WAC 51-11C-403327, Table C403.3.2(7) (replica of ASHRAE 90.1 Table 6.8.1-7), effective 15 Mar 2024",
+            "url": "https://lawfilesext.leg.wa.gov/Law/WAC/WAC%20%2051%20%20TITLE/WAC%20%2051%20-%2011C%20CHAPTER/WAC%20%2051%20-%2011C-403327.htm",
+            "accessed": "2026-12-03T00:00:00",
+            "locator": "Propeller or axial fan open-circuit cooling towers: >= 40.2 gpm/hp at 95 F entering / 85 F leaving water, 75 F entering wet bulb; centrifugal fan: >= 20.0 gpm/hp",
+            "tier": 1
+          },
+          "uncertainty": {
+            "distribution": "triangular",
+            "low": 0.0127,
+            "high": 0.0254,
+            "basis": "Low = axial-fan minimum efficiency (40.2 gpm x 500 x 10 F = 201,000 Btu/h per hp = 58.9 kW; 0.7457 / 58.9 = 0.0127). High = centrifugal-fan minimum efficiency (20.0 gpm/hp gives 0.0254)."
+          },
+          "confidence": "low",
+          "sensitivity": "moderate",
+          "notes": "Type is assumed: a code minimum efficiency at one rating point, on nameplate horsepower, applied here as a constant specific power scaled by the fan law with load. Same fetch-tool caveat as fan_specific_power_dry_cooler. Heat rejected by the tower is the chiller's evaporator load plus compressor power.",
+          "supersedes": null,
+          "derived_from": []
+        },
+        {
+          "id": "h_fg_water",
+          "parameter": "Latent heat of vaporization of water at tower operating temperature",
+          "value": 2.4298,
+          "unit": "MJ/kg",
+          "status": "verified",
+          "type": "derived",
+          "location": null,
+          "year": 2026,
+          "source": {
+            "citation": "NIST Chemistry WebBook, Thermophysical Properties of Fluid Systems: water, saturation properties (SatP), National Institute of Standards and Technology",
+            "url": "https://webbook.nist.gov/cgi/fluid.cgi?ID=C7732185&Type=SatP",
+            "accessed": "2026-12-03T00:00:00",
+            "locator": "Saturation table, enthalpy of liquid and vapor at 25, 30 and 35 C; h_fg = h_vapor - h_liquid",
+            "tier": 1
+          },
+          "uncertainty": {
+            "distribution": "uniform",
+            "low": 2.4179,
+            "high": 2.4417,
+            "basis": "Spans 35 C (2.4179 MJ/kg) to 25 C (2.4417 MJ/kg), the plausible tower water temperature band. Value is the 30 C figure."
+          },
+          "confidence": "high",
+          "sensitivity": "negligible",
+          "notes": "DERIVED: h_fg = h_vapor_water_30c - h_liquid_water_30c = 2.5555 - 0.12573 = 2.42977 MJ/kg, recorded rounded as 2.4298. NIST does not print h_fg in this table, so it is computed from the two sourced enthalpies. Verified 2026-12-03 against CoolProp: H(Q=1) - H(Q=0) for water gives 2441.7 / 2429.8 / 2417.9 kJ/kg at 25 / 30 / 35 C. Value is the 30 C figure; the uncertainty range spans 35 C to 25 C, the plausible tower water temperature band.",
+          "supersedes": null,
+          "derived_from": [
+            "h_liquid_water_30c",
+            "h_vapor_water_30c"
+          ]
+        },
+        {
+          "id": "it_utilization",
+          "parameter": "Annual mean IT power as a fraction of facility IT design load",
+          "value": 0.857,
+          "unit": "fraction",
+          "status": "retrieved",
+          "type": "derived",
+          "location": "United States",
+          "year": 2026,
+          "source": {
+            "citation": null,
+            "url": null,
+            "accessed": null,
+            "locator": null,
+            "tier": null
+          },
+          "uncertainty": {
+            "distribution": "triangular",
+            "low": 0.8125,
+            "high": 0.925,
+            "basis": "Propagated from the LBNL input ranges through u = U + (f_idle/f_op)(1-U). Low = U 0.75, f_idle 0.20, f_op 0.80. High = U 0.85, f_idle 0.30 (LBNL High Inference Energy sensitivity), f_op 0.60. The 0.50 idle fraction that industry experts suggested to LBNL is excluded from the range as an unverified anecdote; if adopted it would push u to about 0.97."
+          },
+          "confidence": "medium",
+          "sensitivity": "driving",
+          "notes": "RESOLVED 2026-08-26 (D-035). Derived, not sourced: no document reports this quantity, because it is defined against OUR C_it. LBNL reports a COMPUTE fraction (\"average computational intensity\"); this model needs a POWER fraction, and conflating them is a units error that looks like a lookup.\nDerivation, from LBNL's own model equation P_avg = P_rated*(f_op*U + f_idle*(1-U)): P_avg/P_rated       = 0.70*0.80 + 0.20*0.20 = 0.600 peak operational    = f_op                  = 0.700 C_it = design load  = peak operational draw (assumption S14, zero design margin) u = P_avg / C_it    = 0.600 / 0.700         = 0.857\nA nonzero design margin m scales this by 1/(1+m); S14 records that and its direction. Superseding any of the three derived_from records requires recomputing this one.",
+          "supersedes": null,
+          "derived_from": [
+            "ai_server_operational_power_fraction",
+            "ai_server_idle_power_fraction",
+            "ai_training_operational_time"
+          ]
+        },
+        {
+          "id": "p_aux_fraction",
+          "parameter": "Lighting, controls and office load as a fraction of IT load",
+          "value": 0.01,
+          "unit": "fraction",
+          "status": "retrieved",
+          "type": "assumed",
+          "location": "United States",
+          "year": 2017,
+          "source": {
+            "citation": "Mathew, P., Sartor, D., et al. (2017). Data Center Metering and Resource Guide, Center of Expertise for Energy Efficiency in Data Centers, Lawrence Berkeley National Laboratory / US DOE FEMP, February 2017",
+            "url": "https://datacenters.lbl.gov/sites/default/files/DataCenterMeteringandResourceGuide_02072017.pdf",
+            "accessed": "2026-08-26T00:00:00",
+            "locator": "p. 8: \"some of the infrastructure-related loads such as lighting and standby generator energy use were not considered to have significant value. Lighting energy is usually less than 1 percent of the total energy\"",
+            "tier": 1
+          },
+          "uncertainty": {
+            "distribution": "triangular",
+            "low": 0.005,
+            "high": 0.02,
+            "basis": "LBNL bounds LIGHTING at under 1% of TOTAL facility energy. Converting to this record's IT basis multiplies by PUE: at PUE 1.15 (LBNL 2025 figure for AI facilities) that is <1.15% of IT, at PUE 1.45 (national average) <1.45%. High = 0.02 leaves headroom for the controls and office load that the LBNL statement does not cover. Low = 0.005 for a lights-out facility with LED and occupancy control."
+          },
+          "confidence": "low",
+          "sensitivity": "negligible",
+          "notes": "SCOPE MISMATCH, STATED RATHER THAN HIDDEN. This record covers lighting + controls + office load; the LBNL source bounds LIGHTING ONLY. The controls and office component is not evidenced by any source we hold and is carried inside the upper bound of the range instead. Typed assumed rather than sourced for that reason, and because the source gives a BOUND (\"usually less than 1 percent\") rather than a value.\nThe figure is also on a total-energy basis and this record is on an IT basis, so the conversion runs through PUE -- which is an OUTPUT of this model. That circularity is tolerable only because sensitivity is negligible; it would not be acceptable for a driving parameter. Independent cross-check, not used as the citation: tier-4 sources quote 0.5-1.5 W/sqft lighting against a 90-130 W/sqft plug load, implying 0.5-1.7% of IT, consistent with the range recorded here.\nASHRAE 90.1 lighting power density tables would be the natural source and are not a route we take (CLAUDE.md rule 4). IECC or California Title 24 would improve this record.",
+          "supersedes": null,
+          "derived_from": []
+        },
+        {
+          "id": "pump_specific_power_chw",
+          "parameter": "Chilled-water pumping electrical power per unit cooling delivered (primary plus secondary)",
+          "value": 0.0125,
+          "unit": "kW/kW_th",
+          "status": "retrieved",
+          "type": "assumed",
+          "location": null,
+          "year": 2022,
+          "source": {
+            "citation": "ANSI/ASHRAE/IES Addendum bt to Standard 90.1-2019, Appendix G section G3.1.3.10 Chilled-Water Pumps, ASHRAE, 30 June 2022",
+            "url": "https://www.ashrae.org/file%20library/technical%20resources/standards%20and%20guidelines/standards%20addenda/90_1_2019_bt_20220630.pdf",
+            "accessed": "2026-12-03T00:00:00",
+            "locator": "G3.1.3.10: 'constant-volume primary pump power shall be modeled as 9 W/gpm ... and the variable-flow secondary pump power shall be modeled as 13 W/gpm at design conditions'",
+            "tier": 2
+          },
+          "uncertainty": {
+            "distribution": "triangular",
+            "low": 0.0075,
+            "high": 0.015,
+            "basis": "22 W/gpm combined converted at chilled-water delta-T of 12 F (0.0125 kW/kW), 20 F (0.0075) and 10 F (0.0150): kW/kW = 22 W/gpm x gpm_per_ton / 3.517 kW per ton, gpm_per_ton = 24 / delta-T[F]."
+          },
+          "confidence": "low",
+          "sensitivity": "moderate",
+          "notes": "VERIFIED 2026-12-03 against addendum bt PDF, read at the user's direction: G3.1.3.10 states 9 W/gpm primary and 13 W/gpm secondary at design conditions (and +3 W/gpm primary for an integrated fluid economizer, which this model does not use). Type is assumed: these are Appendix G BASELINE-building modeling defaults, not a design recommendation or measured data, and the delta-T that converts them is our assumption (12 F). Cited text is the addendum's wording of the baseline rule.",
+          "supersedes": null,
+          "derived_from": []
+        },
+        {
+          "id": "pump_specific_power_cw",
+          "parameter": "Condenser-water pumping electrical power per unit heat rejected by the tower",
+          "value": 0.015,
+          "unit": "kW/kW_th",
+          "status": "retrieved",
+          "type": "assumed",
+          "location": null,
+          "year": 2026,
+          "source": {
+            "citation": null,
+            "url": null,
+            "accessed": null,
+            "locator": null,
+            "tier": null
+          },
+          "uncertainty": {
+            "distribution": "triangular",
+            "low": 0.008,
+            "high": 0.025,
+            "basis": "Analyst judgement bound, NOT sourced. No primary source for condenser-water pump power was found in an opened document (the ASHRAE G3.1.3.11 text was not read)."
+          },
+          "confidence": "low",
+          "sensitivity": "moderate",
+          "notes": "ASSUMPTION WITHOUT A SOURCE, flagged on purpose. Set the same order of magnitude as the chilled-water pumping figure; condenser-water flow per kW of heat is larger than chilled-water flow but at lower head. Must enter the sensitivity study and be replaced if a primary source is retrieved. Reported results must label the evaporative architecture's pumping term as assumed.",
+          "supersedes": null,
+          "derived_from": []
+        },
+        {
+          "id": "rho_water",
+          "parameter": "Density of liquid water at tower operating temperature (30 C)",
+          "value": 995.61,
+          "unit": "kg/m3",
+          "status": "verified",
+          "type": "sourced",
+          "location": null,
+          "year": 2026,
+          "source": {
+            "citation": "NIST Chemistry WebBook, Thermophysical Properties of Fluid Systems: water, saturation properties (SatP), National Institute of Standards and Technology",
+            "url": "https://webbook.nist.gov/cgi/fluid.cgi?ID=C7732185&Type=SatP",
+            "accessed": "2026-12-03T00:00:00",
+            "locator": "Saturation table, density of liquid at 25 / 30 / 35 C = 997.00 / 995.61 / 993.99 kg/m3",
+            "tier": 1
+          },
+          "uncertainty": {
+            "distribution": "uniform",
+            "low": 993.99,
+            "high": 997,
+            "basis": "35 C to 25 C"
+          },
+          "confidence": "high",
+          "sensitivity": "negligible",
+          "notes": "Verified 2026-12-03 against CoolProp (D at saturated liquid) which gives 997.00 / 995.61 / 993.99 kg/m3 at 25 / 30 / 35 C. Used only to convert evaporated mass to volume.",
+          "supersedes": null,
+          "derived_from": []
+        },
+        {
+          "id": "t_chw_supply",
+          "parameter": "Chilled-water supply temperature (both architectures)",
+          "value": 15,
+          "unit": "degC",
+          "status": "retrieved",
+          "type": "assumed",
+          "location": null,
+          "year": 2024,
+          "source": {
+            "citation": "Van Geet, O. and Sickinger, D. Best Practices Guide for Energy-Efficient Data Center Design, US DOE FEMP / NREL, revised July 2024",
+            "url": "https://www.energy.gov/sites/default/files/2024-07/best-practice-guide-data-center-design.pdf",
+            "accessed": "2026-12-03T00:00:00",
+            "locator": "Section 5.3.2 (p. 17): 'a medium-temperature, as opposed to low-temperature, chilled water loop design using a water supply temperature of 55 F or higher improves chiller efficiency'; Section 5.8: supply chilled water temperatures 'should be set as high as possible while maintaining the necessary cooling capacity'",
+            "tier": 1
+          },
+          "uncertainty": {
+            "distribution": "triangular",
+            "low": 12.8,
+            "high": 16,
+            "basis": "Low = 55 F (12.8 C), the DOE guide's floor for a medium-temperature loop. High = 16 C, the upper edge of the leaving-chilled-water-temperature domain of the ASHRAE 90.1 Appendix J chiller curves (Table J-3: 4-16 C), beyond which the curves would be extrapolated."
+          },
+          "confidence": "low",
+          "sensitivity": "driving",
+          "notes": "Type is assumed: the guide gives a floor (>= 55 F) and a direction (as high as possible), not a design value. 15 C is the analyst's choice inside the curve domain. A higher supply temperature widens the free-cooling window and improves chiller COP, so this is a driving sensitivity. It must stay <= 16 C unless the chiller curves are replaced.",
+          "supersedes": null,
+          "derived_from": []
+        },
+        {
+          "id": "water_intensity_grid",
+          "parameter": "Water consumed generating marginal grid electricity (indirect water), consumption basis",
+          "value": 0.776,
+          "unit": "L/kWh",
+          "status": "retrieved",
+          "type": "assumed",
+          "location": "Arizona (assumed gas combined-cycle marginal supply)",
+          "year": 2012,
+          "source": {
+            "citation": "Macknick, J., Newmark, R., Heath, G. and Hallett, K.C. Operational water consumption and withdrawal factors for electricity generating technologies: a review of existing literature. Environmental Research Letters 7 (2012) 045802",
+            "url": "https://openei.org/datasets/files/969/pub/1748-9326_7_4_045802.pdf",
+            "accessed": "2026-12-03T00:00:00",
+            "locator": "Table 2, natural gas, tower, combined cycle: median 205 gal/MWh (min 130, max 300, 6 sources); 205 x 0.003785 m3/gal = 0.776 m3/MWh = 0.776 L/kWh",
+            "tier": 1
+          },
+          "uncertainty": {
+            "distribution": "triangular",
+            "low": 0.004,
+            "high": 4.52,
+            "basis": "Low = utility-scale PV operational median (1 gal/MWh = 0.004 L/kWh, Macknick Table 1). High = 4.52 L/kWh, the LBNL 2024 US Data Center Energy Usage Report (LBNL-2001637, Dec 2024, ch. 5) 2023 national average for data-center electricity, consumption basis, which includes hydropower evaporation and is not Arizona-specific."
+          },
+          "confidence": "low",
+          "sensitivity": "driving",
+          "notes": "Type is assumed. The value is the Macknick gas-combined-cycle-with-tower median, chosen as a plausible proxy because the draft JETC guidebook (Part 5) reports APS and SRP resource plans adding gas; which utility serves the Mesa parcel is NOT established. No Arizona-specific or balancing-authority value was found: LBNL's Arizona factor is in a map figure that could not be read. The LBNL copy opened carried an EMBARGOED header; confirm against the published version. The range spans two orders of magnitude, so the indirect-water comparison between architectures is illustrative only and must be shown with this range, never as a point estimate.",
+          "supersedes": null,
+          "derived_from": []
+        }
+      ]
+    }
+  ],
+  "comparison": {
+    "capacity_mw": 100,
+    "pue_difference_air_cooled_minus_evaporative": 0.16629019476069185,
+    "site_water_saved_by_air_cooled_l_per_kwh_it": 1.7685102659723877,
+    "extra_electricity_air_cooled_pct_of_evaporative_facility": 12.166998129243689,
+    "grid_water_intensity_where_total_water_is_equal_l_per_kwh": 10.635084458933072,
+    "grid_water_intensity_registry_high_l_per_kwh": 4.52,
+    "note": "Above the crossover intensity the evaporative design would use less total water. The crossover lies above the highest literature value recorded, so air cooling uses less total water across the recorded range, but this counts power-plant water at distant sites equally with local consumption and does not weight local scarcity."
+  },
+  "assumptions": [
+    "Stress views are analyst-defined, not registry parameters: the hottest 120 h of the typical year, and the whole year with dry- and wet-bulb both raised 4 K (a deliberately crude, conservative offset: real wet-bulb rises less in dry air). Neither is an extreme-year or design-day event.",
+    "Phoenix NSRDB TMY weather is used as a proxy for Mesa; the parcel contributes identity only.",
+    "IT capacity and rack density are illustrative design choices, not inferred from parcel area.",
+    "Flat utilization for 8,760 one-hour steps in a non-leap model year.",
+    "Chiller performance uses ASHRAE 90.1 Appendix J code-minimum (Path A) curves, not data-center-specific or best-in-class equipment.",
+    "Free cooling is all-or-nothing and omits any heat-exchanger approach temperature.",
+    "Evaporative water assumes all tower heat leaves by evaporation, so consumption is an upper bound; drift is ignored.",
+    "Chiller capacity is the smallest rating that always covers the load; there is no N+1 redundancy.",
+    "Air-handling fan power (CRAH) is assumed at the 'good' tier of a DOE/NREL best-practice table converted with an assumed air temperature rise; it moves PUE by about 0.13 across its range and is identical in both architectures.",
+    "Eight parameters are assumptions with ranges, and the condenser-water pump power has no source at all; see the parameter records.",
+    "Indirect water treats all facility electricity as grid-supplied; no on-site generation, storage or dispatch is modeled, so a site with its own generation would owe less.",
+    "Indirect (power-plant) water uses one national-literature gas-plant figure with a range spanning two orders of magnitude; it is illustrative and not Arizona-specific.",
+    "Results describe a screening calculation. They are not an approval, a permit, a utility study or a water-rights determination."
+  ],
+  "missing_metrics": [
+    "grid_import",
+    "interconnect_capacity",
+    "utility_water_supply",
+    "water_rights_or_allocation",
+    "local_water_stress",
+    "carbon",
+    "reliability",
+    "developer_finance",
+    "municipal_fiscal_effects",
+    "employment",
+    "noise",
+    "local_heat_discharge",
+    "backup_generation_emissions",
+    "mesa_specific_weather",
+    "direct_to_chip_architectures"
+  ],
+  "provisional": true,
+  "structural_limits": [
+    "Parametric uncertainty is propagated; structural uncertainty (curve form, free-cooling rule, evaporated-heat fraction) is not.",
+    "Dry-cooler free cooling in the air-cooled design is available in about 786 of 8,760 hours (cold hours only) at a 15 C chilled-water supply; this is a modelled result that depends on the cooler sizing rule and supply temperature, not a measurement.",
+    "The model is scale-invariant: 50 MW and 100 MW give identical PUE and water per kWh, because there are no equipment-size effects."
+  ],
+  "content_sha256": "249ccf5d706b19933a06206b03bba8be856c6898e57e0898989baa96e7fe732b"
+}
